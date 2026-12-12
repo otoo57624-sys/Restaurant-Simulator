@@ -5,17 +5,19 @@ interface PixelFrameProps {
   readonly className?: string;
   readonly variant?: 'teak' | 'brass' | 'steel';
   readonly animateEntrance?: boolean;
+  readonly closing?: boolean;
 }
 
 /**
  * Handcrafted 16-bit Teakwood & Hammered Brass / Steel pixel-art frame.
- * Features multi-tone wood bevels, corner brass rivets, pop-in animation, and crisp pixel drop shadows.
+ * Features multi-tone wood bevels, corner brass rivets, spring pop-in/out, and crisp pixel drop shadows.
  */
 export const TeakWoodFrame: React.FC<PixelFrameProps> = ({
   children,
   className = '',
   variant = 'teak',
   animateEntrance = true,
+  closing = false,
 }) => {
   const outerBorder =
     variant === 'steel'
@@ -29,7 +31,11 @@ export const TeakWoodFrame: React.FC<PixelFrameProps> = ({
       ? 'shadow-[inset_0_0_0_2px_#334155,inset_0_3px_0_rgba(226,232,240,0.22),inset_0_-3px_0_rgba(9,8,20,0.75),0_6px_0_#090814,0_14px_32px_rgba(0,0,0,0.82)]'
       : 'shadow-[inset_0_0_0_3px_#4a2c1d,inset_0_0_0_5px_#1a0e09,inset_0_3px_0_rgba(255,224,166,0.22),0_6px_0_#090814,0_16px_36px_rgba(0,0,0,0.86)]';
 
-  const animClass = animateEntrance ? 'animate-pixel-modal-in' : '';
+  const animClass = closing
+    ? 'animate-pixel-modal-out'
+    : animateEntrance
+      ? 'animate-pixel-modal-in'
+      : '';
 
   return (
     <div
@@ -102,7 +108,7 @@ interface OrderSlipCardProps {
 
 /**
  * Weathered Thai street-diner order ticket parchment with steel clip notch,
- * perforated tear top, classic ruled blue ink lines, and urgent sway indicator.
+ * perforated tear top, classic ruled blue ink lines, idle paper sway, and urgent crimson glow.
  */
 export const OrderSlipCard: React.FC<OrderSlipCardProps> = ({
   children,
@@ -111,14 +117,14 @@ export const OrderSlipCard: React.FC<OrderSlipCardProps> = ({
   urgent = false,
 }) => {
   const borderStyle = urgent
-    ? 'border-[#ef4444] shadow-[inset_0_0_0_2px_#fca5a5,0_4px_0_#090814,0_0_12px_rgba(239,68,68,0.4)] animate-slip-sway'
+    ? 'border-[#ef4444] shadow-[inset_0_0_0_2px_#fca5a5,0_4px_0_#090814,0_0_14px_rgba(239,68,68,0.48)] animate-slip-sway'
     : active
-      ? 'border-[#fbbf24] shadow-[inset_0_0_0_2px_#b45309,0_4px_0_#090814]'
-      : 'border-[#5c4734] shadow-[inset_0_2px_0_#fff9eb,inset_0_-2px_0_#cbb794,0_3px_0_#090814]';
+      ? 'border-[#fbbf24] shadow-[inset_0_0_0_2px_#b45309,0_4px_0_#090814] animate-paper-idle'
+      : 'border-[#5c4734] shadow-[inset_0_2px_0_#fff9eb,inset_0_-2px_0_#cbb794,0_3px_0_#090814] animate-paper-idle';
 
   return (
     <div
-      className={`relative border-2 transition-transform duration-150 ${borderStyle} bg-[#f5ebd6] text-[#221812] ${className}`}
+      className={`relative border-2 animate-slip-in transition-transform duration-150 ${borderStyle} bg-[#f5ebd6] text-[#221812] ${className}`}
       style={{
         backgroundImage:
           'repeating-linear-gradient(0deg, transparent 0px, transparent 18px, rgba(59, 130, 246, 0.14) 18px, rgba(59, 130, 246, 0.14) 19px)',
@@ -147,11 +153,11 @@ export const OrderSlipCard: React.FC<OrderSlipCardProps> = ({
 interface EnamelBadgeProps {
   readonly children: React.ReactNode;
   readonly className?: string;
-  readonly tone?: 'steel' | 'amber' | 'teal' | 'crimson';
+  readonly tone?: 'steel' | 'amber' | 'teal' | 'crimson' | 'teak';
 }
 
 /**
- * Enamel & brushed-steel 16-bit HUD container with 2px pixel highlight & recessed bottom shadow.
+ * Enamel & brushed-steel / teakwood 16-bit HUD container with 2px pixel highlight & recessed bottom shadow.
  */
 export const EnamelHudCard: React.FC<EnamelBadgeProps> = ({
   children,
@@ -159,13 +165,15 @@ export const EnamelHudCard: React.FC<EnamelBadgeProps> = ({
   tone = 'steel',
 }) => {
   const toneClass =
-    tone === 'amber'
-      ? 'bg-[#2a1a12]/95 border-[#d97706] shadow-[inset_0_2px_0_rgba(254,243,199,0.28),inset_0_-2px_0_rgba(69,26,3,0.75),0_3px_0_#090814]'
-      : tone === 'teal'
-        ? 'bg-[#0e222e]/95 border-[#38bdf8] shadow-[inset_0_2px_0_rgba(186,230,253,0.25),inset_0_-2px_0_rgba(8,47,73,0.75),0_3px_0_#090814]'
-        : tone === 'crimson'
-          ? 'bg-[#36131a]/95 border-[#f87171] shadow-[inset_0_2px_0_rgba(254,202,202,0.25),inset_0_-2px_0_rgba(69,10,10,0.75),0_3px_0_#090814]'
-          : 'bg-[#1a182b]/92 border-[#766a96] shadow-[inset_0_2px_0_rgba(255,243,196,0.16),inset_0_-2px_0_rgba(9,8,20,0.72),0_3px_0_#090814]';
+    tone === 'teak'
+      ? 'bg-[#241610]/95 border-[#c27838] shadow-[inset_0_2px_0_rgba(255,224,166,0.22),inset_0_-2px_0_rgba(20,10,6,0.82),0_3px_0_#090814]'
+      : tone === 'amber'
+        ? 'bg-[#2a1a12]/95 border-[#d97706] shadow-[inset_0_2px_0_rgba(254,243,199,0.28),inset_0_-2px_0_rgba(69,26,3,0.75),0_3px_0_#090814]'
+        : tone === 'teal'
+          ? 'bg-[#0e222e]/95 border-[#38bdf8] shadow-[inset_0_2px_0_rgba(186,230,253,0.25),inset_0_-2px_0_rgba(8,47,73,0.75),0_3px_0_#090814]'
+          : tone === 'crimson'
+            ? 'bg-[#36131a]/95 border-[#f87171] shadow-[inset_0_2px_0_rgba(254,202,202,0.25),inset_0_-2px_0_rgba(69,10,10,0.75),0_3px_0_#090814]'
+            : 'bg-[#1a182b]/92 border-[#766a96] shadow-[inset_0_2px_0_rgba(255,243,196,0.16),inset_0_-2px_0_rgba(9,8,20,0.72),0_3px_0_#090814]';
 
   return (
     <div className={`border-2 ${toneClass} ${className}`}>
@@ -180,7 +188,7 @@ interface PixelTactileButtonProps
 }
 
 /**
- * Tactile 16-bit pixel button with 3px bottom lip, top highlight edge, hover brighten, and physical press-down.
+ * Tactile 16-bit pixel button with 3px bottom lip, hover shimmer sweep, focus ring, and physical press-down.
  */
 export const PixelTactileButton: React.FC<PixelTactileButtonProps> = ({
   children,
@@ -192,25 +200,26 @@ export const PixelTactileButton: React.FC<PixelTactileButtonProps> = ({
   const palette = disabled
     ? 'bg-[#221c33] border-[#42385e] text-[#70678f] shadow-[0_2px_0_#090814] cursor-not-allowed'
     : variant === 'cyan'
-      ? 'bg-[#0891b2] hover:bg-[#06b6d4] hover:brightness-110 border-[#a5f3fc] text-[#06131a] shadow-[inset_0_2px_0_rgba(255,255,255,0.42),inset_0_-2px_0_rgba(14,116,144,0.65),0_3px_0_#090814] active:translate-y-[2px] active:shadow-[0_1px_0_#090814] cursor-pointer'
+      ? 'shimmer-btn bg-[#0891b2] hover:bg-[#06b6d4] hover:brightness-110 border-[#a5f3fc] text-[#06131a] shadow-[inset_0_2px_0_rgba(255,255,255,0.42),inset_0_-2px_0_rgba(14,116,144,0.65),0_3px_0_#090814] active:translate-y-[3px] active:shadow-none cursor-pointer'
       : variant === 'crimson'
-        ? 'bg-[#b91c1c] hover:bg-[#dc2626] hover:brightness-110 border-[#fecaca] text-[#fff5f5] shadow-[inset_0_2px_0_rgba(255,255,255,0.35),inset_0_-2px_0_rgba(127,29,29,0.65),0_3px_0_#090814] active:translate-y-[2px] active:shadow-[0_1px_0_#090814] cursor-pointer'
+        ? 'shimmer-btn bg-[#b91c1c] hover:bg-[#dc2626] hover:brightness-110 border-[#fecaca] text-[#fff5f5] shadow-[inset_0_2px_0_rgba(255,255,255,0.35),inset_0_-2px_0_rgba(127,29,29,0.65),0_3px_0_#090814] active:translate-y-[3px] active:shadow-none cursor-pointer'
         : variant === 'emerald'
-          ? 'bg-[#15803d] hover:bg-[#16a34a] hover:brightness-110 border-[#bbf7d0] text-[#f0fdf4] shadow-[inset_0_2px_0_rgba(255,255,255,0.35),inset_0_-2px_0_rgba(20,83,45,0.65),0_3px_0_#090814] active:translate-y-[2px] active:shadow-[0_1px_0_#090814] cursor-pointer'
+          ? 'shimmer-btn bg-[#15803d] hover:bg-[#16a34a] hover:brightness-110 border-[#bbf7d0] text-[#f0fdf4] shadow-[inset_0_2px_0_rgba(255,255,255,0.35),inset_0_-2px_0_rgba(20,83,45,0.65),0_3px_0_#090814] active:translate-y-[3px] active:shadow-none cursor-pointer'
           : variant === 'wood'
-            ? 'bg-[#4e2d1d] hover:bg-[#613925] hover:brightness-110 border-[#b77c4c] text-[#fef3c7] shadow-[inset_0_2px_0_rgba(255,224,166,0.22),inset_0_-2px_0_rgba(28,15,10,0.7),0_3px_0_#090814] active:translate-y-[2px] active:shadow-[0_1px_0_#090814] cursor-pointer'
+            ? 'shimmer-btn bg-[#4e2d1d] hover:bg-[#613925] hover:brightness-110 border-[#b77c4c] text-[#fef3c7] shadow-[inset_0_2px_0_rgba(255,224,166,0.22),inset_0_-2px_0_rgba(28,15,10,0.7),0_3px_0_#090814] active:translate-y-[3px] active:shadow-none cursor-pointer'
             : variant === 'steel'
-              ? 'bg-[#2a2742] hover:bg-[#3a365c] hover:brightness-110 border-[#8178a8] text-[#f5efe6] shadow-[inset_0_2px_0_rgba(255,255,255,0.22),inset_0_-2px_0_rgba(9,8,20,0.65),0_3px_0_#090814] active:translate-y-[2px] active:shadow-[0_1px_0_#090814] cursor-pointer'
-              : 'bg-[#e5891c] hover:bg-[#f59e0b] hover:brightness-110 border-[#fef3c7] text-[#1a0d04] shadow-[inset_0_2px_0_rgba(255,255,255,0.48),inset_0_-2px_0_rgba(146,64,14,0.6),0_3px_0_#090814] active:translate-y-[2px] active:shadow-[0_1px_0_#090814] cursor-pointer';
+              ? 'shimmer-btn bg-[#2a2742] hover:bg-[#3a365c] hover:brightness-110 border-[#8178a8] text-[#f5efe6] shadow-[inset_0_2px_0_rgba(255,255,255,0.22),inset_0_-2px_0_rgba(9,8,20,0.65),0_3px_0_#090814] active:translate-y-[3px] active:shadow-none cursor-pointer'
+              : 'shimmer-btn bg-[#e5891c] hover:bg-[#f59e0b] hover:brightness-110 border-[#fef3c7] text-[#1a0d04] shadow-[inset_0_2px_0_rgba(255,255,255,0.48),inset_0_-2px_0_rgba(146,64,14,0.6),0_3px_0_#090814] active:translate-y-[3px] active:shadow-none cursor-pointer';
 
   return (
     <button
       type="button"
       disabled={disabled}
-      className={`border-2 font-bold transition-[transform,filter,background-color] duration-100 ${palette} ${className}`}
+      className={`border-2 font-body-th font-bold transition-[transform,filter,background-color] duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fef3c7] ${palette} ${className}`}
       {...rest}
     >
       {children}
     </button>
   );
 };
+

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { I18N } from '../data/i18n';
 import { CookingStationType, RECIPE_BY_ID, RECIPES, RecipeId, SpiceLevel } from '../data/recipes';
 import { useGameStore } from '../state/useGameStore';
@@ -42,6 +42,27 @@ export const PrepDrawerModal: React.FC<PrepDrawerModalProps> = ({
   const filterStation = useGameStore((s) => s.prepFilterStation);
   const setPrepFilterStation = useGameStore((s) => s.setPrepFilterStation);
   const carried = useGameStore((s) => s.cooking.carried);
+
+  const [closing, setClosing] = useState(false);
+  const closeTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleClose = () => {
+    if (closing) {
+      return;
+    }
+    setClosing(true);
+    closeTimerRef.current = window.setTimeout(() => {
+      onClose();
+    }, 130);
+  };
 
   const t = I18N[language];
 
@@ -95,20 +116,22 @@ export const PrepDrawerModal: React.FC<PrepDrawerModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={t.cooking.prepTitle}
-      className="fixed inset-0 z-30 flex items-center justify-center bg-[#06050e]/80 p-3 sm:p-5 overflow-y-auto"
-      onClick={onClose}
+      className={`fixed inset-0 z-30 flex items-center justify-center bg-[#06050e]/80 p-3 sm:p-5 overflow-y-auto transition-opacity duration-150 ${
+        closing ? 'opacity-0' : 'opacity-100'
+      }`}
+      onClick={handleClose}
     >
       <div className="w-full max-w-3xl my-auto" onClick={(e) => e.stopPropagation()}>
-        <TeakWoodFrame variant="teak" className="p-4 sm:p-5 text-[#f5efe6]">
+        <TeakWoodFrame variant="teak" closing={closing} className="p-4 sm:p-5 text-[#f5efe6]">
           {/* Header */}
           <div className="flex items-start justify-between gap-3 pb-3 border-b-2 border-[#78492a]">
             <div className="flex items-center gap-2.5">
               <TrayPixelIcon className="w-5 h-5 text-[#fbbf24] shrink-0" />
               <div>
-                <h2 className="text-base sm:text-lg font-bold text-[#fff3c4]">
+                <h2 className="font-th-display text-lg sm:text-xl text-[#fff3c4] pixel-text-shadow-sm">
                   {t.cooking.prepTitle}
                 </h2>
-                <p className="text-xs text-[#e2cba8]">{t.cooking.prepSubtitle}</p>
+                <p className="font-body-th text-xs text-[#e2cba8]">{t.cooking.prepSubtitle}</p>
               </div>
             </div>
 
@@ -120,16 +143,16 @@ export const PrepDrawerModal: React.FC<PrepDrawerModalProps> = ({
                     onSoundCue?.('brass');
                     setPrepFilterStation(null);
                   }}
-                  className="min-h-[36px] px-3 py-1 text-xs"
+                  className="min-h-[38px] px-3 py-1 text-xs"
                 >
                   {t.cooking.showAllRecipes}
                 </PixelTactileButton>
               )}
               <PixelTactileButton
                 variant="wood"
-                onClick={onClose}
+                onClick={handleClose}
                 aria-label={t.settings.close}
-                className="min-w-[38px] min-h-[38px] flex items-center justify-center"
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center"
               >
                 <ClosePixelIcon className="w-4 h-4" />
               </PixelTactileButton>
@@ -168,17 +191,17 @@ export const PrepDrawerModal: React.FC<PrepDrawerModalProps> = ({
                           className="w-11 h-11 shrink-0"
                         />
                         <div className="min-w-0 flex-1">
-                          <div className="text-xs font-extrabold text-[#221812] truncate">
+                          <div className="font-body-th text-xs font-extrabold text-[#221812] truncate">
                             {info.name}
                           </div>
                           <div className="mt-1 flex items-center gap-1.5 text-[10px] font-bold">
-                            <span className={STATION_INK_COLORS[r.station]}>
+                            <span className={`font-body-th ${STATION_INK_COLORS[r.station]}`}>
                               {t.cooking.stationBadges[r.station]}
                             </span>
                             <span className="text-[#8a7558]" aria-hidden="true">
                               ·
                             </span>
-                            <span className="text-[#4a3525] tabular-nums">
+                            <span className="font-pixel-num text-[#4a3525]">
                               Lv {m.level}
                             </span>
                           </div>
@@ -203,15 +226,15 @@ export const PrepDrawerModal: React.FC<PrepDrawerModalProps> = ({
                         className="w-14 h-14 shrink-0"
                       />
                       <div>
-                        <h3 className="text-sm sm:text-base font-extrabold text-[#1f140e]">
+                        <h3 className="font-th-display text-sm sm:text-base text-[#1f140e]">
                           {recipeText.name}
                         </h3>
-                        <p className="text-xs font-medium text-[#5c4330]">
+                        <p className="font-body-th text-xs font-medium text-[#5c4330]">
                           {recipeText.subtitle}
                         </p>
                       </div>
                     </div>
-                    <span className="px-2 py-0.5 bg-[#dcfce7] border border-[#15803d] text-[11px] font-extrabold text-[#14532d] whitespace-nowrap tabular-nums">
+                    <span className="font-pixel-num px-2 py-0.5 bg-[#dcfce7] border border-[#15803d] text-[11px] font-extrabold text-[#14532d] whitespace-nowrap">
                       {t.cooking.freshnessScore(avgFreshness)}
                     </span>
                   </div>
@@ -219,7 +242,7 @@ export const PrepDrawerModal: React.FC<PrepDrawerModalProps> = ({
                   {/* Dish Mastery Meter */}
                   <div className="mt-3 p-2 bg-[#eadac0]/85 border border-[#b89f78]">
                     <div className="flex items-center justify-between text-[11px] font-extrabold">
-                      <span className="flex items-center gap-1 text-[#78350f]">
+                      <span className="font-body-th flex items-center gap-1 text-[#78350f]">
                         <StarPixelIcon className="w-3.5 h-3.5 text-[#b45309]" />
                         <span>
                           {mastery.level >= 5
@@ -227,7 +250,7 @@ export const PrepDrawerModal: React.FC<PrepDrawerModalProps> = ({
                             : t.cooking.masteryLevel(mastery.level)}
                         </span>
                       </span>
-                      <span className="text-[#5c4330] tabular-nums">
+                      <span className="font-pixel-num text-[#5c4330]">
                         {t.cooking.cookedCount(mastery.cookedCount)}
                       </span>
                     </div>
@@ -252,8 +275,8 @@ export const PrepDrawerModal: React.FC<PrepDrawerModalProps> = ({
                             ingredientId={ingId}
                             className="w-5 h-5 shrink-0"
                           />
-                          <span className="truncate flex-1">{t.ingredients[ingId]}</span>
-                          <span className="text-[#15803d] tabular-nums shrink-0">
+                          <span className="font-body-th truncate flex-1">{t.ingredients[ingId]}</span>
+                          <span className="font-pixel-num text-[#15803d] shrink-0">
                             {fresh}%
                           </span>
                         </div>
@@ -262,7 +285,7 @@ export const PrepDrawerModal: React.FC<PrepDrawerModalProps> = ({
                   </div>
 
                   {/* Modifiers: Spice Level, Fried Egg, Lv 3+ Secret Variant */}
-                  <div className="mt-3 space-y-2">
+                  <div className="font-body-th mt-3 space-y-2">
                     {activeRecipe.supportsSpice && (
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span className="text-xs font-extrabold text-[#7c2d12]">

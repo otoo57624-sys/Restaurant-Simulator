@@ -47,10 +47,10 @@ export const CookingMiniGameOverlay: React.FC<CookingMiniGameOverlayProps> = ({
           <div className="flex items-center gap-2 min-w-0">
             <FlamePixelIcon className="w-5 h-5 shrink-0" />
             <div className="min-w-0">
-              <div className="text-[11px] font-bold text-[#fbbf24] truncate">
+              <div className="font-body-th text-[11px] font-bold text-[#fbbf24] truncate">
                 {t.cooking.wokTitle}
               </div>
-              <div className="text-sm font-bold text-[#fff3c4] truncate">{recipeName}</div>
+              <div className="font-th-display text-sm sm:text-base text-[#fff3c4] truncate">{recipeName}</div>
             </div>
           </div>
           <PixelDishArt
@@ -69,7 +69,7 @@ export const CookingMiniGameOverlay: React.FC<CookingMiniGameOverlayProps> = ({
           />
         </div>
 
-        <p className="mt-2 text-xs text-[#f5ebd6] font-semibold">{promptText}</p>
+        <p className="font-body-th mt-2 text-xs text-[#f5ebd6] font-semibold">{promptText}</p>
 
         <PixelTactileButton
           variant="amber"
@@ -104,10 +104,10 @@ export const CookingMiniGameOverlay: React.FC<CookingMiniGameOverlayProps> = ({
       <TeakWoodFrame variant="teak" className="pointer-events-auto w-full max-w-md p-3.5">
         <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#5c3926]">
           <div className="min-w-0">
-            <div className="text-[11px] font-bold text-[#9ef4ff] truncate">
+            <div className="font-body-th text-[11px] font-bold text-[#9ef4ff] truncate">
               {t.cooking.drinkTitle}
             </div>
-            <div className="text-sm font-bold text-[#fff3c4] truncate">{recipeName}</div>
+            <div className="font-th-display text-sm sm:text-base text-[#fff3c4] truncate">{recipeName}</div>
           </div>
           <PixelDishArt recipeId={activeDrink.recipeId} className="w-10 h-10 shrink-0" />
         </div>
@@ -120,7 +120,7 @@ export const CookingMiniGameOverlay: React.FC<CookingMiniGameOverlayProps> = ({
           />
         </div>
 
-        <p className="mt-2 text-xs text-[#f5ebd6] font-semibold">{promptText}</p>
+        <p className="font-body-th mt-2 text-xs text-[#f5ebd6] font-semibold">{promptText}</p>
 
         <PixelTactileButton
           variant="cyan"
@@ -145,11 +145,11 @@ export const CookingMiniGameOverlay: React.FC<CookingMiniGameOverlayProps> = ({
       <TeakWoodFrame variant="steel" className="pointer-events-auto w-full max-w-md p-3.5">
         <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#334155]">
           <div className="min-w-0">
-            <div className="text-[11px] font-bold text-[#38bdf8]">
+            <div className="font-body-th text-[11px] font-bold text-[#38bdf8]">
               {t.cooking.boilerActiveTitle}
             </div>
             <div
-              className={`text-xs font-bold ${
+              className={`font-body-th text-xs font-bold ${
                 activeBoiler.overboiled
                   ? 'text-[#fca5a5]'
                   : inPeak

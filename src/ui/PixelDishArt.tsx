@@ -164,10 +164,11 @@ export const RankStampBadge: React.FC<{
 
   return (
     <div
-      className={`px-3 py-1.5 border-2 font-extrabold tabular-nums tracking-wider -rotate-2 ${style}`}
+      className={`px-3 py-1.5 border-2 font-extrabold tracking-wider -rotate-2 ${style}`}
     >
-      <span className="text-xl leading-none">{rank}</span>
-      <span className="ml-2 text-xs font-bold">{score}/100</span>
+      <span className="font-display text-lg leading-none">{rank}</span>
+      <span className="font-pixel-num ml-2 text-xs font-bold">{score}/100</span>
     </div>
   );
 };
+

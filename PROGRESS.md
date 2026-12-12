@@ -75,7 +75,19 @@
   - Dynamic shift-evolving Thai midnight Lo-fi Rhodes (`Cmaj9 -> Am9 -> Dm9 -> G13`), walking triangle sub-bassline, vinyl crackle, brushed rush-hour hi-hats (`18:00`–`02:00`), and stereo-panned Doppler traffic whooshes.
   - Micro-varied (`±8%`) cooking/footstep/service SFX, FM metallic wok clank, cascading multi-coin tin clinks, and dedicated UI cues (`playUiWoodTap`, `playUiPaperRustle`, `playUiBrassClick`, `playUiModalClose`).
 
+### Custom Typography & Full Animated UI Rebuild Status: Complete
+- **Bespoke Thai & English Indie Game Font System (`index.html`, `src/index.css`, Canvas renderers):**
+  - Loaded `Chonburi`, `K2D`, `Prompt`, `Noto Sans Thai`, `Press Start 2P`, and `Pixelify Sans` via Google Fonts with dedicated `.font-display`, `.font-th-display`, `.font-pixel-num`, `.font-body-th` (`line-height: 1.55`), and `.pixel-text-shadow` utilities.
+  - Updated HTML5 canvas labels (`DinerSceneRenderer.ts`, `CookingMiniGameCanvas.tsx`) to use `Press Start 2P`, `Pixelify Sans`, and `Prompt`.
+- **Upgraded `16`-Bit Pixel Craft & Animated Components (`src/ui/PixelIcons.tsx`, `src/ui/PixelFrame.tsx`, `src/ui/PixelDishArt.tsx`):**
+  - Added `SunPixelIcon`, `LanternPixelIcon`, and `TrayPixelIcon`.
+  - Upgraded `TeakWoodFrame` with snappy `130ms` exit animation (`closing`), `OrderSlipCard` with `animate-slip-in`, subtle `animate-paper-idle`, and `< 30%` urgent `animate-slip-sway`, and `PixelTactileButton` with hover `shimmer-btn` sweeps, `3px` physical press-down, and crisp `focus-visible` rings.
+- **Rebuilt Title Signboard, HUD & Modals (`src/ui/TitleScreen.tsx`, `src/ui/DinerHud.tsx`, `src/ui/OrderTicketRail.tsx`, `src/ui/SettingsModal.tsx`, `src/ui/PrepDrawerModal.tsx`, `src/ui/TicketEvaluationModal.tsx`, `src/ui/CookingMiniGameOverlay.tsx`):**
+  - Flanking swaying `LanternPixelIcon`s, flickering neon `LAST ORDER` title, staggered slide-up CTAs, and rising wok embers on `TitleScreen` (`z-20`).
+  - Teak & brass `DinerHud` clock plaque (`SunPixelIcon` / `MoonPixelIcon`), animated `Street Aroma` steam wisps (`>= 55%`), carried `32x32` dish preview card, translucent-brass virtual touch joystick, and smooth `130ms` closing animations across modals.
+
 #### Phase 4 Handoff Notes
 - Build pre-opening market shopping, daily ingredient restock/freshness economy, and shop equipment/recipe upgrades between shifts.
+
 
 

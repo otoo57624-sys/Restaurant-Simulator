@@ -1,0 +1,47 @@
+# FULL ANIMATED UI REBUILD & CUSTOM THAI/ENGLISH TYPOGRAPHY OVERHAUL (`LAST ORDER — คืนสุดท้ายยังไม่มาถึง`)
+
+**QUALITY & DESIGN MANDATE FOR THE AI ENGINEER:**
+Do **NOT** just patch old plain boxes—**rebuild the UI presentation layer from the ground up** into a vibrant, tactile, living `16`-bit indie game interface (`Eastward` / `Dave the Diver` / `Coffee Talk` caliber) with rich micro-animations, glass-and-teakwood pixel craftsmanship, and bespoke Thai/English typography.
+
+Inspect `index.html`, `index.css`, `App.tsx`, `TitleScreen.tsx`, `DinerHud.tsx`, `SettingsModal.tsx`, `OrderTicketRail.tsx`, and all cooking/prep modals first. Keep all Phase `1`–`3` gameplay logic (`CookingSystem`, `CustomerSystem`, `OrderSystem`, `ProceduralAudioEngine`, `DinerSceneRenderer`, `PixelFoodRenderer`) working cleanly and ensure **every UI screen and control mounts reliably above the Canvas (`z-10` to `z-50`)**.
+
+---
+
+## 1. BESPOKE THAI & ENGLISH INDIE GAME TYPOGRAPHY (`เปลี่ยนฟอนต์ใหม่ทั้งเกมให้สวยมีสไตล์และอ่านง่ายสุดๆ`)
+
+Replace generic fonts with a distinctive, warm, retro-modern Thai/English font pairing loaded cleanly in `index.html` and applied globally across CSS and Canvas:
+
+1. **Curated Google Fonts Pairing (`index.html`):**
+   - **Thai Display & Headings:** **`Chonburi`** (`weight 400`) or **`K2D`** (`weights 500, 600, 700, 800`) — expressive, stylish Thai letterforms with distinct character that feel warm and nostalgic like classic Bangkok street signage.
+   - **Thai Body, Menus & Dialogue:** **`Prompt`** (`weights 400, 500, 600, 700`) or **`Noto Sans Thai`** (`weights 400, 500, 600, 700`) — ultra-clean, balanced Thai glyphs with generous ascender/descender clearance (`line-height: 1.5`) so upper vowels (`ิ ี ึ ื ั`) and tone marks (`่ ้ ๊ ๋`) never clip or crowd.
+   - **English `16`-Bit Pixel Display & Numeric Counters:** **`Press Start 2P`** (for hero game title & rank stamps) paired with **`Pixelify Sans`** (`weights 500, 600, 700`) or **`Space Grotesk`** (`weights 600, 700`) for crisp clocks, cash numbers, and badges.
+2. **Unified Font Styling (`index.css` & Canvas Text):**
+   - Create clean CSS utility classes (`.font-display`, `.font-pixel-num`, `.font-body-th`) and apply crisp pixel drop-shadows (`0 2px 0 rgba(12, 8, 22, 0.9)`) so every Thai and English label pops against both dark midnight skies and warm ivory order slips.
+
+---
+
+## 2. REBUILD EVERY UI COMPONENT WITH RICH `16`-BIT CRAFT & FLUID ANIMATIONS
+
+Rebuild the UI components (`TitleScreen`, `DinerHud`, `OrderTicketRail`, `SettingsModal`, `TouchControls`, and station modals) with authentic textures and `@keyframes` micro-animations:
+
+1. **Animated Midnight Diner Title Lobby (`TitleScreen.tsx`):**
+   - **Ensure Immediate Visibility (`z-20`):** Renders crisply over the live animated diner street scene with a subtle vignette backdrop (`backdrop-blur-[1px]`).
+   - **Hero Neon & Teakwood Signboard:** Custom pixel-art wooden signboard with flickering warm neon tubes (`LAST ORDER`), glowing Thai subtitle (`คืนสุดท้ายยังไม่มาถึง`), swaying hanging lantern accents, and rising golden wok embers (`@keyframes floatEmber`).
+   - **Animated Tactile Buttons:** Staggered entrance slide-up (`150ms`–`300ms`), warm inner light sweep on hover (`@keyframes shimmerSweep`), physical `3px` pixel press-down depression (`active:translate-y-[3px]`), and subtle ambient pulse on **`เริ่มกะดึกใหม่` / `Start New Night`**.
+   - **Top Language Pill (`ไทย` / `English`) & Settings Gear Button (`ตั้งค่า`)** with smooth rotating gear animation on hover.
+2. **Living In-Game HUD & Floating Feedback (`DinerHud.tsx`):**
+   - **Top-Left Clock & Shift Plaque:** Teakwood-and-brass pixel badge displaying `คืนที่ 1`, live ticking clock (`16:00 น.`), animated day/night sun-moon icon, shift status pill, and a smooth animated **Street Aroma Meter (`ความหอมหน้าร้าน %`)** with rising steam particles when high.
+   - **Top-Right Economy & Controls Strip:** Animated **Cash Counter (`เงินสด 500 บาท`)** and **Reputation Badge (`ชื่อเสียง 0`)** that pop and spawn floating `+฿` / `+★` particles on change, **Carried Dish Preview Card** (showing the actual `32x32` pixel sprite of the food/tray in the chef's hands!), **Speed Toggle (`ความเร็ว 1 เท่า` / `2 เท่า`)**, and **Settings Gear**.
+   - **Animated Order Ticket Rail (`OrderTicketRail.tsx`):** Ivory Thai diner order slips (`กระดาษจดออเดอร์`) that slide in smoothly when an order is taken, gently sway like hanging paper tickets, and pulse with an urgent amber/red border glow when customer patience drops below `30%`.
+   - **Responsive Touch Joystick & Action Buttons:** Tactile translucent-brass **Virtual Joystick** (bottom-left) and glowing **Context Action + Fast-Forward Buttons** (bottom-right) that dynamically highlight and pulse gently when standing next to an interactive station or customer table!
+3. **Animated Settings & Station Modals (`SettingsModal.tsx` & Cooking/Serving Overlays):**
+   - Smooth spring pop-in animation (`scale(0.94) -> scale(1)` + fade over `180ms`) on open and crisp fade-out on close.
+   - Custom pixel-styled range sliders with glowing gold thumbs, tactile toggle switches, and zero-scroll single-screen layout across desktop, iPad, and mobile.
+
+---
+
+## 3. STRICT PRESERVATION & VERIFICATION
+
+- Maintain **zero Unicode emojis anywhere** (all icons, coins, flames, stars, moons, suns, gears, and food portraits must be bespoke `16`-bit pixel SVG/Canvas art).
+- Maintain **100% Thai/English bilingual parity** with **strict spaces both before and after every number and English/Latin word inside Thai strings**.
+- Run `npm run typecheck`, `npm run lint`, and `npm run build` and verify zero errors before concluding.

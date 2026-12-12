@@ -671,7 +671,7 @@ export class DinerSceneRenderer {
     ctx.fillRect(signX, signY, 1, 13);
     ctx.fillRect(signX + 37, signY, 1, 13);
 
-    ctx.font = 'bold 6px monospace';
+    ctx.font = 'bold 6px "Pixelify Sans", monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = isOpen ? PALETTE.neonCyanBright : PALETTE.neonMagentaBright;
@@ -708,7 +708,7 @@ export class DinerSceneRenderer {
     ctx.fillRect(bx + 2, by + bh - 3, bw - 4, 1);
 
     // Dual-layer neon tube text (soft glow shadow + crisp bright core)
-    ctx.font = 'bold 7px monospace';
+    ctx.font = 'bold 7px "Pixelify Sans", "Prompt", monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     if (neonLit) {
@@ -1152,7 +1152,7 @@ export class DinerSceneRenderer {
         color = '#fed7aa';
       }
 
-      ctx.font = 'bold 7px monospace';
+      ctx.font = 'bold 7px "Pixelify Sans", "Prompt", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = PALETTE.outlineInk;
@@ -1174,7 +1174,7 @@ export class DinerSceneRenderer {
             : sc.tone === 'crimson'
               ? '#f87171'
               : '#67e8f9';
-      ctx.font = 'bold 7px monospace';
+      ctx.font = 'bold 7px "Pixelify Sans", "Prompt", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = PALETTE.outlineInk;

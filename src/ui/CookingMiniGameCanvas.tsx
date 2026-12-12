@@ -362,7 +362,7 @@ function renderWokStage(
       drawPxRect(ctx, x + 2, wokCy - colH + 8, 6, colH - 8, '#fde047');
       drawPxRect(ctx, x + 3, wokCy - 14, 4, 14, '#fffbeb');
     }
-    ctx.font = 'bold 12px monospace';
+    ctx.font = 'bold 11px "Press Start 2P", "Pixelify Sans", monospace';
     ctx.textAlign = 'center';
     ctx.fillStyle = '#090814';
     ctx.fillText(`WOK HEI! x${Math.max(1, wok.comboStreak)}`, wokCx + 1, 31);

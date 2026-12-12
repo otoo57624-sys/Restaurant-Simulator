@@ -48,17 +48,17 @@ export const OrderTicketRail: React.FC<OrderTicketRailProps> = ({ onSoundCue }) 
   }
 
   return (
-    <div className="pointer-events-auto w-[212px] sm:w-[244px] flex flex-col gap-1.5">
+    <div className="pointer-events-auto w-[216px] sm:w-[248px] flex flex-col gap-1.5">
       <EnamelHudCard
-        tone="steel"
+        tone="teak"
         className="flex items-center justify-between gap-2 px-2.5 py-1.5"
       >
         <div className="min-w-0">
-          <div className="text-[11px] font-bold text-[#fde68a] truncate">
+          <div className="font-body-th text-[11px] font-bold text-[#fde68a] truncate">
             {t.service.liveOrdersTitle}
           </div>
           {seatedCount > 0 && (
-            <div className="text-[10px] font-semibold text-[#9ef4ff] tabular-nums">
+            <div className="font-pixel-num text-[11px] font-semibold text-[#9ef4ff]">
               {t.service.seatedCountBadge(seatedCount)}
             </div>
           )}
@@ -76,7 +76,7 @@ export const OrderTicketRail: React.FC<OrderTicketRailProps> = ({ onSoundCue }) 
       </EnamelHudCard>
 
       {liveOrders.length === 0 ? (
-        <div className="bg-[#1a182b]/85 border border-[#5a5078] px-2.5 py-2 text-[11px] font-semibold text-[#cbd5e1] leading-snug">
+        <div className="font-body-th bg-[#1a182b]/88 border border-[#6b5a42] px-2.5 py-2 text-[11px] font-semibold text-[#e2e8f0] leading-snug">
           {isOpen ? t.service.liveOrdersEmpty : t.service.openDinerHint}
         </div>
       ) : (
@@ -88,11 +88,11 @@ export const OrderTicketRail: React.FC<OrderTicketRailProps> = ({ onSoundCue }) 
               Math.min(1, order.patienceRemaining / Math.max(1, order.patienceMax)),
             );
             const barPct = Math.round(ratio * 100);
-            const isUrgent = ratio < 0.32;
+            const isUrgent = ratio < 0.3;
             const barColor =
               ratio > 0.55
                 ? 'bg-[#16a34a]'
-                : ratio > 0.32
+                : ratio >= 0.3
                   ? 'bg-[#d97706]'
                   : 'bg-[#dc2626] animate-pulse';
 
@@ -116,10 +116,10 @@ export const OrderTicketRail: React.FC<OrderTicketRailProps> = ({ onSoundCue }) 
                     className="w-8 h-8 shrink-0 mt-0.5"
                   />
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-1 text-[10px] font-extrabold text-[#9a3412] tabular-nums">
-                      <span>{t.service.tableBadge(order.tableNumber)}</span>
+                    <div className="flex items-center justify-between gap-1 text-[10px] font-extrabold text-[#9a3412]">
+                      <span className="font-body-th">{t.service.tableBadge(order.tableNumber)}</span>
                       <span
-                        className={`inline-flex items-center gap-1 ${
+                        className={`font-pixel-num inline-flex items-center gap-1 ${
                           isUrgent ? 'text-[#dc2626]' : 'text-[#5c4330]'
                         }`}
                       >
@@ -129,10 +129,10 @@ export const OrderTicketRail: React.FC<OrderTicketRailProps> = ({ onSoundCue }) 
                         <span>#{order.orderNumber}</span>
                       </span>
                     </div>
-                    <div className="text-[11px] font-extrabold text-[#1f140e] truncate leading-tight">
+                    <div className="font-body-th text-[11px] font-extrabold text-[#1f140e] truncate leading-tight">
                       {t.recipes[order.recipeId].name}
                     </div>
-                    <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] font-bold text-[#4a3425]">
+                    <div className="font-body-th mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] font-bold text-[#4a3425]">
                       {recipe.supportsSpice && (
                         <span className="inline-flex items-center gap-0.5">
                           <ChiliPixelIcon level={order.spiceLevel} className="w-2.5 h-2.5" />

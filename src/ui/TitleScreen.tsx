@@ -2,7 +2,7 @@ import React from 'react';
 import { I18N } from '../data/i18n';
 import { useGameStore } from '../state/useGameStore';
 import { PixelTactileButton, TeakWoodFrame } from './PixelFrame';
-import { GearPixelIcon, MoonPixelIcon } from './PixelIcons';
+import { GearPixelIcon, LanternPixelIcon, MoonPixelIcon } from './PixelIcons';
 
 export type UiSoundCue = 'wood' | 'paper' | 'brass' | 'close';
 
@@ -42,9 +42,9 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   const t = I18N[language];
 
   return (
-    <div className="relative absolute inset-0 z-10 flex flex-col justify-between overflow-hidden p-4 sm:p-6 md:p-8 bg-gradient-to-b from-[#090814]/55 via-transparent to-[#090814]/75">
-      {/* Subtle Rising Warm Wok Embers & Steam Motes */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-52 overflow-hidden" aria-hidden="true">
+    <div className="absolute inset-0 z-20 flex flex-col justify-between overflow-hidden p-4 sm:p-6 md:p-8 backdrop-blur-[1px] bg-gradient-to-b from-[#090814]/55 via-[#090814]/10 to-[#090814]/75">
+      {/* Rising Warm Wok Embers & Steam Motes */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 overflow-hidden" aria-hidden="true">
         {TITLE_EMBERS.map((ember, idx) => (
           <span
             key={idx}
@@ -65,7 +65,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         ))}
       </div>
 
-      {/* Top Bar: Language Quick Switch & Persistent Settings Button */}
+      {/* Top Bar: Language Quick Switch & Settings Button */}
       <div className="relative flex items-center justify-between gap-3">
         <div className="flex items-center gap-1.5">
           <PixelTactileButton
@@ -74,7 +74,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
               onSoundCue?.('brass');
               setLanguage('th');
             }}
-            className="min-h-[40px] px-3 py-1.5 text-xs whitespace-nowrap shrink-0"
+            className="min-h-[40px] px-3.5 py-1.5 text-xs whitespace-nowrap shrink-0"
           >
             {t.settings.thaiOption}
           </PixelTactileButton>
@@ -84,7 +84,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
               onSoundCue?.('brass');
               setLanguage('en');
             }}
-            className="min-h-[40px] px-3 py-1.5 text-xs whitespace-nowrap shrink-0"
+            className="min-h-[40px] px-3.5 py-1.5 text-xs whitespace-nowrap shrink-0"
           >
             {t.settings.englishOption}
           </PixelTactileButton>
@@ -97,18 +97,18 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             onOpenSettings();
           }}
           aria-label={t.settingsButton}
-          className="flex items-center gap-2 min-h-[42px] px-4 py-2 text-xs sm:text-sm whitespace-nowrap shrink-0"
+          className="group flex items-center gap-2 min-h-[42px] px-4 py-2 text-xs sm:text-sm whitespace-nowrap shrink-0"
         >
-          <GearPixelIcon className="w-4 h-4 text-[#fbbf24]" />
+          <GearPixelIcon className="w-4 h-4 text-[#fbbf24] transition-transform duration-300 group-hover:rotate-90" />
           <span>{t.settingsButton}</span>
         </PixelTactileButton>
       </div>
 
-      {/* Bespoke Animated 16-Bit Thai Diner Awning & Glowing Neon Signboard */}
+      {/* Bespoke Animated 16-Bit Thai Diner Awning, Swaying Lanterns & Neon Signboard */}
       <div className="relative mx-auto w-full max-w-xl animate-pixel-float">
         {/* Striped Crimson & Cream Scalloped Street-Diner Awning */}
         <div
-          className="mx-3 h-4 border-2 border-b-0 border-[#090814] shadow-[0_-2px_0_rgba(255,224,166,0.16)]"
+          className="relative mx-3 h-4 border-2 border-b-0 border-[#090814] shadow-[0_-2px_0_rgba(255,224,166,0.16)]"
           style={{
             backgroundImage:
               'repeating-linear-gradient(90deg, #8b2635 0px, #8b2635 18px, #e8d8b7 18px, #e8d8b7 36px)',
@@ -116,23 +116,34 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           aria-hidden="true"
         >
           <div className="h-1 w-full bg-white/15" />
+
+          {/* Hanging Crimson Diner Lanterns on Left & Right Eaves */}
+          <div className="pointer-events-none absolute top-3 -left-2 sm:-left-3 z-20 animate-lantern-sway">
+            <LanternPixelIcon className="w-6 h-8 drop-shadow-[0_4px_6px_rgba(249,115,22,0.55)]" />
+          </div>
+          <div
+            className="pointer-events-none absolute top-3 -right-2 sm:-right-3 z-20 animate-lantern-sway"
+            style={{ animationDelay: '-1.8s' }}
+          >
+            <LanternPixelIcon className="w-6 h-8 drop-shadow-[0_4px_6px_rgba(249,115,22,0.55)]" />
+          </div>
         </div>
 
-        <TeakWoodFrame variant="brass" className="p-6 sm:p-8 text-center">
+        <TeakWoodFrame variant="brass" className="p-5 sm:p-8 text-center">
           {/* Illuminated Dual-Neon Sign Plaque */}
           <div className="animate-neon-pulse mx-auto max-w-md border-2 border-[#35e8ff]/75 bg-[#0e0b1d]/95 px-4 py-4 sm:px-6 sm:py-5">
-            <div className="inline-flex items-center gap-2 text-[#fde68a] text-xs sm:text-sm font-semibold tracking-wide mb-2">
-              <MoonPixelIcon className="w-4 h-4 text-[#fbbf24]" />
+            <div className="font-body-th inline-flex items-center gap-2 text-[#fde68a] text-xs sm:text-sm font-semibold tracking-wide mb-2.5 pixel-text-shadow-sm">
+              <MoonPixelIcon className="w-4 h-4 text-[#fbbf24] shrink-0" />
               <span>{t.phaseTag}</span>
             </div>
 
-            <h1 className="font-pixel-display text-3xl sm:text-5xl font-bold tracking-[0.14em] text-[#fff4d2] drop-shadow-[0_3px_0_#ff3b8b]">
+            <h1 className="font-display animate-neon-flicker text-2xl sm:text-4xl tracking-[0.12em] text-[#fff4d2] leading-snug">
               {t.gameTitle}
             </h1>
 
-            <div className="mx-auto mt-2.5 mb-2 h-[2px] w-44 bg-gradient-to-r from-[#ff3b8b] via-[#fbbf24] to-[#35e8ff]" />
+            <div className="mx-auto mt-3 mb-2.5 h-[2px] w-48 bg-gradient-to-r from-[#ff3b8b] via-[#fbbf24] to-[#35e8ff]" />
 
-            <p className="text-lg sm:text-2xl font-semibold text-[#9ef4ff] drop-shadow-[0_2px_0_#0f2433]">
+            <p className="font-th-display text-xl sm:text-3xl font-normal text-[#9ef4ff] pixel-text-shadow">
               {t.gameSubtitle}
             </p>
           </div>
@@ -141,7 +152,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             <PixelTactileButton
               variant="amber"
               onClick={onStartNew}
-              className="min-h-[46px] px-6 py-3 text-sm sm:text-base whitespace-nowrap"
+              className="animate-slide-up-1 animate-cta-ambient min-h-[48px] px-7 py-3 text-sm sm:text-base whitespace-nowrap"
             >
               {t.startNewNight}
             </PixelTactileButton>
@@ -150,7 +161,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
               <PixelTactileButton
                 variant="cyan"
                 onClick={onContinue}
-                className="min-h-[46px] px-6 py-3 text-sm sm:text-base whitespace-nowrap"
+                className="animate-slide-up-2 min-h-[48px] px-7 py-3 text-sm sm:text-base whitespace-nowrap"
               >
                 {t.continueNight}
               </PixelTactileButton>
@@ -160,9 +171,9 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       </div>
 
       {/* Quiet Footer Control Line */}
-      <div className="relative text-center text-xs text-[#d6d0eb] drop-shadow-[0_1px_2px_rgba(9,8,20,0.95)]">
+      <div className="animate-slide-up-3 font-body-th relative text-center text-xs text-[#e2dcf2] pixel-text-shadow-sm">
         <span>{t.settings.moveHint}</span>
-        <span className="mx-2 text-[#73689c]" aria-hidden="true">
+        <span className="mx-2 text-[#8b7fb8]" aria-hidden="true">
           /
         </span>
         <span>{t.settings.interactHint}</span>
@@ -170,4 +181,5 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
     </div>
   );
 };
+
 

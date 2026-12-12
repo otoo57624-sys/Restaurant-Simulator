@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { I18N } from '../data/i18n';
 import { useGameStore } from '../state/useGameStore';
 import {
@@ -37,7 +37,28 @@ export const TicketEvaluationModal: React.FC<TicketEvaluationModalProps> = ({
   const setEvaluationResult = useGameStore((s) => s.setEvaluationResult);
   const t = I18N[language];
 
-  const [forcePractice, setForcePractice] = React.useState(false);
+  const [forcePractice, setForcePractice] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const closeTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleClose = () => {
+    if (closing) {
+      return;
+    }
+    setClosing(true);
+    closeTimerRef.current = window.setTimeout(() => {
+      onClose();
+    }, 130);
+  };
+
   const showLiveOrders = !forcePractice && (isOpen || liveOrders.length > 0);
   const carriedDish = carried?.kind === 'cooked_dish' ? carried : null;
 
@@ -46,28 +67,30 @@ export const TicketEvaluationModal: React.FC<TicketEvaluationModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={t.cooking.passTitle}
-      className="fixed inset-0 z-30 flex items-center justify-center bg-[#06050e]/80 p-3 sm:p-5 overflow-y-auto"
-      onClick={onClose}
+      className={`fixed inset-0 z-30 flex items-center justify-center bg-[#06050e]/80 p-3 sm:p-5 overflow-y-auto transition-opacity duration-150 ${
+        closing ? 'opacity-0' : 'opacity-100'
+      }`}
+      onClick={handleClose}
     >
       <div className="w-full max-w-3xl my-auto" onClick={(e) => e.stopPropagation()}>
-        <TeakWoodFrame variant="teak" className="p-4 sm:p-5 text-[#f5efe6]">
+        <TeakWoodFrame variant="teak" closing={closing} className="p-4 sm:p-5 text-[#f5efe6]">
           {/* Header */}
           <div className="flex items-start justify-between gap-3 pb-3 border-b-2 border-[#78492a]">
             <div className="flex items-center gap-2.5">
               <BellPixelIcon className="w-5 h-5 shrink-0" />
               <div>
-                <h2 className="text-base sm:text-lg font-bold text-[#fff3c4]">
+                <h2 className="font-th-display text-lg sm:text-xl text-[#fff3c4] pixel-text-shadow-sm">
                   {t.cooking.passTitle}
                 </h2>
-                <p className="text-xs text-[#e2cba8]">{t.cooking.passSubtitle}</p>
+                <p className="font-body-th text-xs text-[#e2cba8]">{t.cooking.passSubtitle}</p>
               </div>
             </div>
 
             <PixelTactileButton
               variant="wood"
-              onClick={onClose}
+              onClick={handleClose}
               aria-label={t.settings.close}
-              className="min-w-[38px] min-h-[38px] flex items-center justify-center"
+              className="min-w-[40px] min-h-[40px] flex items-center justify-center"
             >
               <ClosePixelIcon className="w-4 h-4" />
             </PixelTactileButton>
@@ -85,10 +108,10 @@ export const TicketEvaluationModal: React.FC<TicketEvaluationModalProps> = ({
                       className="w-14 h-14 shrink-0"
                     />
                     <div>
-                      <div className="text-xs font-extrabold text-[#9a3412] tracking-wide">
+                      <div className="font-body-th text-xs font-extrabold text-[#9a3412] tracking-wide">
                         {t.cooking.evalTitle}
                       </div>
-                      <h3 className="text-base sm:text-lg font-extrabold text-[#1f140e]">
+                      <h3 className="font-th-display text-base sm:text-lg text-[#1f140e]">
                         {t.recipes[evaluationResult.recipeId].name}
                       </h3>
                     </div>
@@ -115,8 +138,8 @@ export const TicketEvaluationModal: React.FC<TicketEvaluationModalProps> = ({
                       className="bg-[#fff9eb]/85 border border-[#b89f78] p-2"
                     >
                       <div className="flex items-center justify-between text-xs font-extrabold">
-                        <span className="text-[#3a281d]">{t.cooking.pillars[key]}</span>
-                        <span className="text-[#1f140e] tabular-nums">{score}/100</span>
+                        <span className="font-body-th text-[#3a281d]">{t.cooking.pillars[key]}</span>
+                        <span className="font-pixel-num text-[#1f140e]">{score}/100</span>
                       </div>
                       <div className="mt-1 h-2.5 w-full bg-[#d6c5a7] border border-[#785c3f]">
                         <div
@@ -129,12 +152,12 @@ export const TicketEvaluationModal: React.FC<TicketEvaluationModalProps> = ({
                 </div>
 
                 {/* Feedback & Mastery Rewards */}
-                <p className="mt-3 text-xs sm:text-sm font-bold text-[#221812]">
+                <p className="font-body-th mt-3 text-xs sm:text-sm font-bold text-[#221812]">
                   {t.cooking.feedback[evaluationResult.feedbackKey]}
                 </p>
 
-                <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs font-extrabold">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#dcfce7] border border-[#15803d] text-[#14532d] tabular-nums">
+                <div className="font-body-th mt-2.5 flex flex-wrap items-center gap-2 text-xs font-extrabold">
+                  <span className="font-pixel-num inline-flex items-center gap-1 px-2.5 py-1 bg-[#dcfce7] border border-[#15803d] text-[#14532d]">
                     <StarPixelIcon className="w-3.5 h-3.5" />
                     <span>{t.cooking.evalMasteryGained(evaluationResult.gainedXp)}</span>
                   </span>
@@ -170,7 +193,7 @@ export const TicketEvaluationModal: React.FC<TicketEvaluationModalProps> = ({
               {/* Left: Live Night-Shift Orders OR Practice Ticket Board */}
               <div className="md:col-span-6 bg-[#1a0f0a]/80 border-2 border-[#6b442d] p-3">
                 <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#4a2c1d]">
-                  <h3 className="text-xs sm:text-sm font-bold text-[#fde68a]">
+                  <h3 className="font-body-th text-xs sm:text-sm font-bold text-[#fde68a]">
                     {showLiveOrders
                       ? t.service.liveOrdersTitle
                       : t.cooking.practiceBoardTitle}
@@ -205,13 +228,13 @@ export const TicketEvaluationModal: React.FC<TicketEvaluationModalProps> = ({
                 {showLiveOrders ? (
                   <div className="mt-2.5 space-y-2.5">
                     {liveOrders.length === 0 ? (
-                      <div className="p-3 bg-[#120b08] border border-dashed border-[#6b442d] text-xs text-[#cbb8a0]">
+                      <div className="font-body-th p-3 bg-[#120b08] border border-dashed border-[#6b442d] text-xs text-[#cbb8a0]">
                         {t.service.liveOrdersEmpty}
                       </div>
                     ) : (
                       liveOrders.map((order) => {
                         const isUrgent =
-                          order.patienceRemaining / Math.max(1, order.patienceMax) < 0.32;
+                          order.patienceRemaining / Math.max(1, order.patienceMax) < 0.3;
                         return (
                           <OrderSlipCard key={order.id} urgent={isUrgent}>
                             <div className="flex items-center gap-2.5 p-2 pl-4">
@@ -221,14 +244,14 @@ export const TicketEvaluationModal: React.FC<TicketEvaluationModalProps> = ({
                                 className="w-10 h-10 shrink-0"
                               />
                               <div className="min-w-0 flex-1">
-                                <div className="flex items-center justify-between text-[11px] font-extrabold text-[#9a3412] tabular-nums">
-                                  <span>{t.service.tableBadge(order.tableNumber)}</span>
-                                  <span>#{order.orderNumber}</span>
+                                <div className="flex items-center justify-between text-[11px] font-extrabold text-[#9a3412]">
+                                  <span className="font-body-th">{t.service.tableBadge(order.tableNumber)}</span>
+                                  <span className="font-pixel-num">#{order.orderNumber}</span>
                                 </div>
-                              <div className="text-xs font-extrabold text-[#1f140e] truncate">
+                              <div className="font-body-th text-xs font-extrabold text-[#1f140e] truncate">
                                 {t.recipes[order.recipeId].name}
                               </div>
-                              <div className="mt-0.5 flex items-center gap-2 text-[11px] font-bold text-[#5c4330]">
+                              <div className="font-body-th mt-0.5 flex items-center gap-2 text-[11px] font-bold text-[#5c4330]">
                                 <span className="inline-flex items-center gap-1">
                                   <ChiliPixelIcon level={order.spiceLevel} className="w-3 h-3" />
                                   <span>{t.cooking.spiceLabels[order.spiceLevel]}</span>
@@ -257,10 +280,10 @@ export const TicketEvaluationModal: React.FC<TicketEvaluationModalProps> = ({
                             className="w-10 h-10 shrink-0"
                           />
                           <div className="min-w-0 flex-1">
-                            <div className="text-xs font-extrabold text-[#1f140e] truncate">
-                              #{tk.labelIndex} · {t.recipes[tk.recipeId].name}
+                            <div className="font-body-th text-xs font-extrabold text-[#1f140e] truncate">
+                              <span className="font-pixel-num">#{tk.labelIndex}</span> · {t.recipes[tk.recipeId].name}
                             </div>
-                            <div className="mt-0.5 flex items-center gap-2 text-[11px] font-bold text-[#5c4330]">
+                            <div className="font-body-th mt-0.5 flex items-center gap-2 text-[11px] font-bold text-[#5c4330]">
                               <span className="inline-flex items-center gap-1">
                                 <ChiliPixelIcon level={tk.spiceLevel} className="w-3 h-3" />
                                 <span>{t.cooking.spiceLabels[tk.spiceLevel]}</span>
@@ -293,10 +316,10 @@ export const TicketEvaluationModal: React.FC<TicketEvaluationModalProps> = ({
                           className="w-11 h-11 shrink-0"
                         />
                         <div className="min-w-0 flex-1">
-                          <div className="text-xs font-bold text-[#fff3c4] truncate">
+                          <div className="font-body-th text-xs font-bold text-[#fff3c4] truncate">
                             {t.recipes[carriedDish.recipeId].name}
                           </div>
-                          <div className="text-[11px] font-bold text-[#9ef4ff] tabular-nums">
+                          <div className="font-pixel-num text-[11px] font-bold text-[#9ef4ff]">
                             {t.hud.tempBadge(carriedDish.temperature)}
                           </div>
                         </div>
@@ -320,7 +343,7 @@ export const TicketEvaluationModal: React.FC<TicketEvaluationModalProps> = ({
                       </div>
                     </div>
                   ) : (
-                    <p className="text-xs text-[#e2cba8]">
+                    <p className="font-body-th text-xs text-[#e2cba8]">
                       {carried?.kind === 'prep_tray'
                         ? t.cooking.handTrayReadyHint
                         : t.cooking.noDishReadyHint}
@@ -330,7 +353,7 @@ export const TicketEvaluationModal: React.FC<TicketEvaluationModalProps> = ({
 
                 {/* Heated Pass Slots (up to 3) */}
                 <div>
-                  <h3 className="text-xs font-bold text-[#ffd28a] mb-1.5">
+                  <h3 className="font-body-th text-xs font-bold text-[#ffd28a] mb-1.5">
                     {t.cooking.passSlotsTitle}
                   </h3>
                   <div className="space-y-2">
@@ -340,7 +363,7 @@ export const TicketEvaluationModal: React.FC<TicketEvaluationModalProps> = ({
                         return (
                           <div
                             key={idx}
-                            className="h-12 px-3 flex items-center bg-[#120b08] border border-dashed border-[#6b442d] text-xs text-[#9c7c63]"
+                            className="font-body-th h-12 px-3 flex items-center bg-[#120b08] border border-dashed border-[#6b442d] text-xs text-[#9c7c63]"
                           >
                             {t.cooking.emptyPassSlot}
                           </div>
@@ -358,10 +381,10 @@ export const TicketEvaluationModal: React.FC<TicketEvaluationModalProps> = ({
                               className="w-9 h-9 shrink-0"
                             />
                             <div className="min-w-0">
-                              <div className="text-xs font-bold text-[#fff3c4] truncate">
+                              <div className="font-body-th text-xs font-bold text-[#fff3c4] truncate">
                                 {t.recipes[slot.recipeId].name}
                               </div>
-                              <div className="text-[10px] font-bold text-[#9ef4ff] tabular-nums">
+                              <div className="font-pixel-num text-[11px] font-bold text-[#9ef4ff]">
                                 {t.hud.tempBadge(slot.temperature)}
                               </div>
                             </div>

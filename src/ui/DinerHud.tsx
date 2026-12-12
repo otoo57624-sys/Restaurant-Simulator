@@ -12,7 +12,7 @@ import {
   PixelDishArt,
   TrayPixelIcon,
 } from './PixelDishArt';
-import { EnamelHudCard, PixelTactileButton } from './PixelFrame';
+import { EnamelHudCard, PixelTactileButton, TeakWoodFrame } from './PixelFrame';
 import {
   ActionPixelIcon,
   ClockPixelIcon,
@@ -22,6 +22,7 @@ import {
   MoonPixelIcon,
   SpeedPixelIcon,
   StarPixelIcon,
+  SunPixelIcon,
 } from './PixelIcons';
 import { UiSoundCue } from './TitleScreen';
 
@@ -174,40 +175,46 @@ export const DinerHud: React.FC<DinerHudProps> = ({
     cooking.activeBoiler !== null &&
     cooking.activeBoiler.progress >= cooking.activeBoiler.peakStart &&
     cooking.activeBoiler.progress <= cooking.activeBoiler.peakEnd;
+  const actionHighlighted = Boolean(activeStation || cooking.activeWok || cooking.activeDrink);
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-2.5 sm:p-4">
-      {/* TOP BAR: Enamel & Steel HUD Cards */}
+    <div className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-between p-2.5 sm:p-4">
+      {/* TOP BAR: Teakwood & Brass HUD Plaques */}
       <div className="flex items-start justify-between gap-2">
         {/* Top-Left Cluster */}
         <div className="flex flex-col items-start gap-1.5">
-          <EnamelHudCard
-            tone="steel"
-            className="pointer-events-auto flex flex-col gap-1 px-3 py-2"
+          <TeakWoodFrame
+            variant="brass"
+            animateEntrance={false}
+            className="pointer-events-auto flex flex-col gap-1 px-3.5 py-2.5"
           >
-            <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#fff3c4] tabular-nums">
-              <span className="flex items-center gap-1.5 whitespace-nowrap">
-                <MoonPixelIcon className="w-3.5 h-3.5 text-[#fbbf24]" />
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#fff3c4] pixel-text-shadow-sm">
+              <span className="font-pixel-num flex items-center gap-1.5 whitespace-nowrap tracking-wide">
+                {hud.phase === 'PRE_OPENING' ? (
+                  <SunPixelIcon className="w-4 h-4 shrink-0" />
+                ) : (
+                  <MoonPixelIcon className="w-3.5 h-3.5 text-[#fbbf24] shrink-0" />
+                )}
                 <span>{t.hud.nightLabel(hud.nightNumber)}</span>
               </span>
-              <span className="text-[#6b5e8f]" aria-hidden="true">
+              <span className="text-[#8f5d38]" aria-hidden="true">
                 |
               </span>
-              <span className="flex items-center gap-1.5 whitespace-nowrap text-[#9ef4ff]">
-                <ClockPixelIcon className="w-3.5 h-3.5 text-[#35e8ff]" />
+              <span className="font-pixel-num flex items-center gap-1.5 whitespace-nowrap text-[#9ef4ff]">
+                <ClockPixelIcon className="w-3.5 h-3.5 text-[#35e8ff] shrink-0" />
                 <span>{t.hud.timeLabel(hud.formattedTime)}</span>
               </span>
             </div>
 
-            <div className="flex items-center gap-2 text-[11px] sm:text-xs font-semibold">
+            <div className="font-body-th flex items-center gap-2 text-[11px] sm:text-xs font-semibold pixel-text-shadow-sm">
               <span className="text-[#ffd28a] whitespace-nowrap">
                 {t.hud.phases[hud.phase]}
               </span>
-              <span className="text-[#6b5e8f]" aria-hidden="true">
+              <span className="text-[#8f5d38]" aria-hidden="true">
                 /
               </span>
               <span
-                className={`whitespace-nowrap ${
+                className={`whitespace-nowrap font-bold ${
                   hud.isOpen ? 'text-[#35e8ff]' : 'text-[#ff8cc0]'
                 }`}
               >
@@ -215,19 +222,30 @@ export const DinerHud: React.FC<DinerHudProps> = ({
               </span>
             </div>
 
-            {/* Street Aroma Appeal Meter */}
-            <div className="mt-0.5 flex items-center gap-2">
-              <AromaPixelIcon className="w-3.5 h-3.5 shrink-0" />
-              <div className="flex-1 min-w-[110px]">
-                <div className="flex items-center justify-between text-[10px] font-bold text-[#fde68a] tabular-nums">
-                  <span>{t.hud.aromaLabel(aromaPct)}</span>
+            {/* Street Aroma Appeal Meter with Animated Steam Wisps */}
+            <div className="relative mt-0.5 flex items-center gap-2">
+              <div className="relative shrink-0">
+                <AromaPixelIcon className="w-4 h-4" />
+                {aromaPct >= 55 && (
+                  <div className="pointer-events-none absolute -top-2 left-0.5 flex gap-0.5" aria-hidden="true">
+                    <span className="w-0.5 h-1.5 bg-[#fef08a]/85 animate-steam-wisp" />
+                    <span
+                      className="w-0.5 h-2 bg-[#bae6fd]/75 animate-steam-wisp"
+                      style={{ animationDelay: '0.55s' }}
+                    />
+                  </div>
+                )}
+              </div>
+              <div className="flex-1 min-w-[122px]">
+                <div className="flex items-center justify-between text-[11px] font-bold text-[#fde68a]">
+                  <span className="font-body-th">{t.hud.aromaLabel(aromaPct)}</span>
                 </div>
-                <div className="mt-0.5 h-1.5 w-full bg-[#121021] border border-[#4a416b]">
+                <div className="relative mt-0.5 h-2 w-full bg-[#120b08] border border-[#6b4c35]">
                   <div
                     style={{ width: `${aromaPct}%` }}
-                    className={`h-full transition-all ${
+                    className={`h-full transition-all duration-200 ${
                       aromaPct >= 70
-                        ? 'bg-[#fde047]'
+                        ? 'bg-gradient-to-r from-[#f59e0b] to-[#fde047] shadow-[0_0_8px_rgba(253,224,71,0.5)]'
                         : aromaPct >= 45
                           ? 'bg-[#fb923c]'
                           : 'bg-[#64748b]'
@@ -236,34 +254,36 @@ export const DinerHud: React.FC<DinerHudProps> = ({
                 </div>
               </div>
             </div>
-          </EnamelHudCard>
+          </TeakWoodFrame>
 
-          {/* Carried Item Card & Background Boiler Simmer Badge */}
+          {/* Carried Item Preview Card & Background Boiler Simmer Badge */}
           <div className="flex flex-wrap items-center gap-1.5">
             {cooking.carried && (
               <EnamelHudCard
                 tone="amber"
-                className="pointer-events-auto flex items-center gap-2 px-2.5 py-1.5"
+                className="pointer-events-auto flex items-center gap-2.5 px-3 py-1.5"
               >
-                {cooking.carried.kind === 'prep_tray' ? (
-                  <TrayPixelIcon className="w-5 h-5 shrink-0" />
-                ) : (
-                  <PixelDishArt
-                    recipeId={cooking.carried.recipeId}
-                    friedEgg={cooking.carried.friedEgg}
-                    className="w-7 h-7 shrink-0"
-                  />
-                )}
+                <div className="w-9 h-9 border border-[#b45309] bg-[#160e09] flex items-center justify-center shrink-0">
+                  {cooking.carried.kind === 'prep_tray' ? (
+                    <TrayPixelIcon className="w-6 h-6 shrink-0" />
+                  ) : (
+                    <PixelDishArt
+                      recipeId={cooking.carried.recipeId}
+                      friedEgg={cooking.carried.friedEgg}
+                      className="w-8 h-8 shrink-0"
+                    />
+                  )}
+                </div>
                 <div className="leading-tight">
-                  <div className="text-[10px] font-bold text-[#fde68a]">
+                  <div className="font-body-th text-[10px] font-bold text-[#fde68a]">
                     {cooking.carried.kind === 'prep_tray'
                       ? t.hud.carryingTrayLabel
                       : t.hud.carryingDishLabel}
                   </div>
-                  <div className="text-xs font-bold text-[#fff3c4]">
+                  <div className="font-body-th text-xs font-bold text-[#fff3c4] pixel-text-shadow-sm">
                     {t.recipes[cooking.carried.recipeId].name}
                     {cooking.carried.kind === 'cooked_dish' && (
-                      <span className="ml-1.5 text-[10px] text-[#9ef4ff] tabular-nums">
+                      <span className="font-pixel-num ml-1.5 text-[11px] text-[#9ef4ff]">
                         {t.hud.tempBadge(cooking.carried.temperature)}
                       </span>
                     )}
@@ -283,15 +303,15 @@ export const DinerHud: React.FC<DinerHudProps> = ({
                 }
                 className="pointer-events-auto flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-bold"
               >
-                <FlamePixelIcon className="w-3.5 h-3.5 shrink-0" />
+                <FlamePixelIcon className="w-4 h-4 shrink-0" />
                 <span
-                  className={
+                  className={`font-body-th ${
                     cooking.activeBoiler.overboiled
                       ? 'text-[#fecaca]'
                       : boilerInPeak
                         ? 'text-[#fef08a]'
                         : 'text-[#bae6fd]'
-                  }
+                  }`}
                 >
                   {cooking.activeBoiler.overboiled
                     ? t.cooking.boilerOverboiled
@@ -311,26 +331,26 @@ export const DinerHud: React.FC<DinerHudProps> = ({
         <div className="pointer-events-auto relative flex flex-col items-end gap-1.5">
           <div className="flex items-center gap-1.5 sm:gap-2">
             <EnamelHudCard
-              tone="steel"
-              className="hidden md:flex items-center gap-3 px-3 py-2 text-xs sm:text-sm font-bold tabular-nums"
+              tone="teak"
+              className="hidden md:flex items-center gap-3 px-3.5 py-2 text-xs sm:text-sm font-bold"
             >
               <span
-                className={`flex items-center gap-1.5 text-[#fde68a] whitespace-nowrap ${
+                className={`font-pixel-num flex items-center gap-1.5 text-[#fde68a] whitespace-nowrap ${
                   coinGlint ? 'animate-coin-glint' : ''
                 }`}
               >
-                <CoinPixelIcon className="w-4 h-4" />
+                <CoinPixelIcon className="w-4 h-4 shrink-0" />
                 <span>{t.hud.cashLabel(hud.cash)}</span>
               </span>
-              <span className="text-[#6b5e8f]" aria-hidden="true">
+              <span className="text-[#8f5d38]" aria-hidden="true">
                 |
               </span>
               <span
-                className={`flex items-center gap-1.5 text-[#bae6fd] whitespace-nowrap ${
+                className={`font-pixel-num flex items-center gap-1.5 text-[#bae6fd] whitespace-nowrap ${
                   repGlint ? 'animate-coin-glint' : ''
                 }`}
               >
-                <StarPixelIcon className="w-4 h-4" />
+                <StarPixelIcon className="w-4 h-4 shrink-0" />
                 <span>{t.hud.reputationLabel(hud.reputation)}</span>
               </span>
             </EnamelHudCard>
@@ -338,11 +358,11 @@ export const DinerHud: React.FC<DinerHudProps> = ({
             <PixelTactileButton
               variant="wood"
               onClick={onOpenTickets}
-              className="min-h-[40px] px-2.5 sm:px-3 py-2 flex items-center gap-1.5 text-xs whitespace-nowrap shrink-0"
+              className="min-h-[42px] px-2.5 sm:px-3.5 py-2 flex items-center gap-1.5 text-xs whitespace-nowrap shrink-0"
             >
-              <BellPixelIcon className="w-3.5 h-3.5" />
+              <BellPixelIcon className="w-4 h-4" />
               <span className="hidden sm:inline">{t.hud.ticketBoardButton}</span>
-              <span className="px-1 bg-[#2b1a10] border border-[#8f5d38] text-[#fde68a] tabular-nums">
+              <span className="font-pixel-num px-1.5 py-0.5 bg-[#24140d] border border-[#8f5d38] text-[#fde68a] text-xs leading-none">
                 {cooking.passSlots.length}
               </span>
             </PixelTactileButton>
@@ -351,10 +371,10 @@ export const DinerHud: React.FC<DinerHudProps> = ({
               variant={hud.timeSpeed === 8 ? 'amber' : 'steel'}
               onClick={onToggleSpeed}
               title={t.hud.speedLabel(hud.timeSpeed)}
-              className="min-h-[40px] px-2.5 sm:px-3 py-2 flex items-center gap-1.5 text-xs whitespace-nowrap shrink-0"
+              className="min-h-[42px] px-2.5 sm:px-3.5 py-2 flex items-center gap-1.5 text-xs whitespace-nowrap shrink-0"
             >
               <SpeedPixelIcon className="w-3.5 h-3.5" />
-              <span className="tabular-nums hidden sm:inline">
+              <span className="font-pixel-num hidden sm:inline">
                 {t.hud.speedLabel(hud.timeSpeed)}
               </span>
             </PixelTactileButton>
@@ -363,34 +383,34 @@ export const DinerHud: React.FC<DinerHudProps> = ({
               variant="steel"
               onClick={onOpenSettings}
               aria-label={t.settingsButton}
-              className="min-w-[40px] min-h-[40px] px-2.5 py-2 flex items-center justify-center shrink-0"
+              className="group min-w-[42px] min-h-[42px] px-2.5 py-2 flex items-center justify-center shrink-0"
             >
-              <GearPixelIcon className="w-4 h-4 text-[#fbbf24]" />
+              <GearPixelIcon className="w-4 h-4 text-[#fbbf24] transition-transform duration-300 group-hover:rotate-90" />
             </PixelTactileButton>
           </div>
 
           {/* Compact Cash & Reputation Card for < md screens */}
           <EnamelHudCard
-            tone="steel"
-            className="flex md:hidden items-center gap-2 px-2.5 py-1 text-[11px] font-bold tabular-nums"
+            tone="teak"
+            className="flex md:hidden items-center gap-2 px-2.5 py-1 text-[11px] font-bold"
           >
             <span
-              className={`flex items-center gap-1 text-[#fde68a] whitespace-nowrap ${
+              className={`font-pixel-num flex items-center gap-1 text-[#fde68a] whitespace-nowrap ${
                 coinGlint ? 'animate-coin-glint' : ''
               }`}
             >
-              <CoinPixelIcon className="w-3.5 h-3.5" />
+              <CoinPixelIcon className="w-3.5 h-3.5 shrink-0" />
               <span>{t.hud.cashLabel(hud.cash)}</span>
             </span>
-            <span className="text-[#6b5e8f]" aria-hidden="true">
+            <span className="text-[#8f5d38]" aria-hidden="true">
               |
             </span>
             <span
-              className={`flex items-center gap-1 text-[#bae6fd] whitespace-nowrap ${
+              className={`font-pixel-num flex items-center gap-1 text-[#bae6fd] whitespace-nowrap ${
                 repGlint ? 'animate-coin-glint' : ''
               }`}
             >
-              <StarPixelIcon className="w-3.5 h-3.5" />
+              <StarPixelIcon className="w-3.5 h-3.5 shrink-0" />
               <span>{t.hud.reputationLabel(hud.reputation)}</span>
             </span>
           </EnamelHudCard>
@@ -404,7 +424,7 @@ export const DinerHud: React.FC<DinerHudProps> = ({
               {deltaPopups.map((p) => (
                 <div
                   key={p.id}
-                  className={`animate-reward-pop flex items-center gap-1 px-2 py-0.5 border border-[#090814] text-xs font-extrabold tabular-nums shadow-[0_2px_0_#090814] ${
+                  className={`animate-reward-pop font-pixel-num flex items-center gap-1 px-2 py-0.5 border border-[#090814] text-xs font-extrabold shadow-[0_2px_0_#090814] ${
                     p.kind === 'cash'
                       ? 'bg-[#2a1a12]/95 text-[#fde047]'
                       : p.delta > 0
@@ -443,18 +463,18 @@ export const DinerHud: React.FC<DinerHudProps> = ({
                   ? 'amber'
                   : 'teal'
             }
-            className="pointer-events-auto animate-pixel-modal-in w-full max-w-md px-3.5 py-2"
+            className="pointer-events-auto animate-pixel-modal-in w-full max-w-md px-3.5 py-2.5"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0 flex-1">
                 {serviceBanner.kind === 'served' && (
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold tabular-nums">
+                  <div className="font-body-th flex flex-wrap items-center gap-2 text-xs font-extrabold tabular-nums">
                     {serviceBanner.archetypeId && (
                       <span className="text-[#fff3c4]">
                         {ARCHETYPE_BY_ID[serviceBanner.archetypeId].copy[language].name}
                       </span>
                     )}
-                    <span className="text-[#fde047]">
+                    <span className="font-pixel-num text-[#fde047]">
                       {t.service.earnedCashText(
                         serviceBanner.basePriceThb ?? 0,
                         serviceBanner.tipThb ?? 0,
@@ -462,11 +482,11 @@ export const DinerHud: React.FC<DinerHudProps> = ({
                     </span>
                     {(serviceBanner.reputationDelta ?? 0) !== 0 && (
                       <span
-                        className={
+                        className={`font-pixel-num ${
                           (serviceBanner.reputationDelta ?? 0) > 0
                             ? 'text-[#86efac]'
                             : 'text-[#fca5a5]'
-                        }
+                        }`}
                       >
                         {t.service.repDeltaText(serviceBanner.reputationDelta ?? 0)}
                       </span>
@@ -480,7 +500,7 @@ export const DinerHud: React.FC<DinerHudProps> = ({
                 )}
 
                 {serviceBanner.kind === 'order_taken' && (
-                  <div className="text-xs font-extrabold text-[#bae6fd]">
+                  <div className="font-body-th text-xs font-extrabold text-[#bae6fd]">
                     {t.service.orderTakenToast(
                       serviceBanner.tableNumber ?? 1,
                       serviceBanner.dishName ?? '',
@@ -489,13 +509,13 @@ export const DinerHud: React.FC<DinerHudProps> = ({
                 )}
 
                 {serviceBanner.kind === 'walkout' && (
-                  <div className="text-xs font-extrabold text-[#fecaca]">
+                  <div className="font-body-th text-xs font-extrabold text-[#fecaca]">
                     {t.service.customerWalkedOutToast}
                   </div>
                 )}
 
                 {serviceBanner.quoteText && (
-                  <p className="mt-0.5 text-[11px] sm:text-xs font-medium text-[#f5efe6] leading-snug">
+                  <p className="font-body-th mt-0.5 text-[11px] sm:text-xs font-medium text-[#f5efe6] leading-snug">
                     {serviceBanner.quoteText}
                   </p>
                 )}
@@ -504,7 +524,7 @@ export const DinerHud: React.FC<DinerHudProps> = ({
                 variant="steel"
                 onClick={() => setServiceBanner(null)}
                 aria-label={t.settings.close}
-                className="min-w-[28px] min-h-[28px] flex items-center justify-center shrink-0"
+                className="min-w-[30px] min-h-[30px] flex items-center justify-center shrink-0"
               >
                 <ClosePixelIcon className="w-3 h-3" />
               </PixelTactileButton>
@@ -515,17 +535,17 @@ export const DinerHud: React.FC<DinerHudProps> = ({
         {inspectedStation && (
           <EnamelHudCard
             tone="teal"
-            className="pointer-events-auto w-full max-w-md px-4 py-3"
+            className="pointer-events-auto animate-pixel-modal-in w-full max-w-md px-4 py-3"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="text-sm sm:text-base font-bold text-[#fff3c4]">
+                <h2 className="font-th-display text-base sm:text-lg text-[#fff3c4]">
                   {inspectedStation.name}
                 </h2>
-                <p className="mt-1 text-xs sm:text-sm text-[#e0f2fe]">
+                <p className="font-body-th mt-1 text-xs sm:text-sm text-[#e0f2fe]">
                   {inspectedStation.description}
                 </p>
-                <p className="mt-1.5 text-[11px] sm:text-xs font-semibold text-[#7dd3fc]">
+                <p className="font-body-th mt-1.5 text-[11px] sm:text-xs font-semibold text-[#7dd3fc]">
                   {inspectedStation.actionHint}
                 </p>
               </div>
@@ -543,7 +563,7 @@ export const DinerHud: React.FC<DinerHudProps> = ({
 
         {/* Bottom Interactive Row */}
         <div className="w-full flex items-end justify-between gap-2">
-          {/* Left Touch Virtual Joystick */}
+          {/* Left Touch Translucent-Brass Virtual Joystick */}
           <div className={isTouchDevice ? 'pointer-events-auto' : 'hidden'}>
             <div
               ref={stickBaseRef}
@@ -563,13 +583,16 @@ export const DinerHud: React.FC<DinerHudProps> = ({
                 }
               }}
               onPointerCancel={resetStick}
-              className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#1a182b]/85 border-2 border-[#766a96] shadow-[inset_0_2px_0_rgba(255,243,196,0.16),0_4px_0_rgba(9,8,20,0.8)] flex items-center justify-center touch-none select-none"
+              className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#241610]/85 border-2 border-[#d97706] shadow-[inset_0_2px_0_rgba(255,224,166,0.24),0_4px_0_rgba(9,8,20,0.86)] flex items-center justify-center touch-none select-none"
             >
+              {/* Subtle Brass Crosshair Tick Marks */}
+              <div className="pointer-events-none absolute top-2 bottom-2 w-[1px] bg-[#fbbf24]/25" />
+              <div className="pointer-events-none absolute left-2 right-2 h-[1px] bg-[#fbbf24]/25" />
               <div
                 style={{
                   transform: `translate(${knobOffset.x}px, ${knobOffset.y}px)`,
                 }}
-                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#f59e0b]/95 border-2 border-[#fef3c7] shadow-[0_2px_0_#78350f]"
+                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-b from-[#fde68a] to-[#d97706] border-2 border-[#fffbeb] shadow-[0_2px_0_#78350f]"
               />
             </div>
           </div>
@@ -584,7 +607,7 @@ export const DinerHud: React.FC<DinerHudProps> = ({
                     : 'amber'
                 }
                 onClick={() => onVirtualAction('interact')}
-                className="pointer-events-auto flex items-center gap-2 min-h-[42px] px-4 py-2 text-xs sm:text-sm"
+                className="pointer-events-auto animate-pixel-modal-in flex items-center gap-2 min-h-[44px] px-4 py-2 text-xs sm:text-sm ring-2 ring-[#fef3c7]/65"
               >
                 <ActionPixelIcon className="w-4 h-4 shrink-0" />
                 <span>{contextActionLabel}</span>
@@ -604,14 +627,12 @@ export const DinerHud: React.FC<DinerHudProps> = ({
             </PixelTactileButton>
 
             <PixelTactileButton
-              variant={
-                activeStation || cooking.activeWok || cooking.activeDrink
-                  ? 'amber'
-                  : 'steel'
-              }
+              variant={actionHighlighted ? 'amber' : 'steel'}
               onClick={() => onVirtualAction('interact')}
-              disabled={!activeStation && !cooking.activeWok && !cooking.activeDrink}
-              className="min-w-[66px] min-h-[64px] px-3 text-xs flex flex-col items-center justify-center gap-1 select-none"
+              disabled={!actionHighlighted}
+              className={`min-w-[66px] min-h-[64px] px-3 text-xs flex flex-col items-center justify-center gap-1 select-none ${
+                actionHighlighted ? 'ring-2 ring-[#fef3c7]/65' : ''
+              }`}
             >
               <ActionPixelIcon className="w-5 h-5" />
               <span>{t.hud.inspectTapButton}</span>
@@ -622,4 +643,5 @@ export const DinerHud: React.FC<DinerHudProps> = ({
     </div>
   );
 };
+
 

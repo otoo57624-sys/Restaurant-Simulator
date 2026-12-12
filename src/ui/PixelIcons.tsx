@@ -112,3 +112,42 @@ export const PaperSlipPixelIcon: React.FC<IconProps> = ({ className = 'w-4 h-4' 
   </svg>
 );
 
+export const SunPixelIcon: React.FC<IconProps> = ({ className = 'w-4 h-4' }) => (
+  <svg viewBox="0 0 16 16" shapeRendering="crispEdges" className={className} aria-hidden="true">
+    <path
+      fill="#fbbf24"
+      d="M7 1h2v2H7V1zm0 12h2v2H7v-2zM1 7h2v2H1V7zm12 0h2v2h-2V7zM3 3h2v2H3V3zm8 0h2v2h-2V3zM3 11h2v2H3v-2zm8 0h2v2h-2v-2z"
+    />
+    <path fill="#f59e0b" d="M5 4h6v1h1v6h-1v1H5v-1H4V5h1V4z" />
+    <path fill="#fef3c7" d="M6 5h4v1h1v4h-1v1H6v-1H5V6h1V5z" />
+  </svg>
+);
+
+export const LanternPixelIcon: React.FC<IconProps> = ({ className = 'w-5 h-7' }) => (
+  <svg viewBox="0 0 16 22" shapeRendering="crispEdges" className={className} aria-hidden="true">
+    {/* Hanging wire & top cap */}
+    <path fill="#94a3b8" d="M7 0h2v2H7V0z" />
+    <path fill="#f59e0b" d="M5 2h6v2H5V2z" />
+    {/* Crimson paper lantern body */}
+    <path fill="#b91c1c" d="M3 4h10v1h1v7h-1v1H3v-1H2V5h1V4z" />
+    {/* Ribbed horizontal bands */}
+    <path fill="#7f1d1d" d="M2 7h12v1H2V7zm0 3h12v1H2v-1z" />
+    {/* Warm inner candle glow */}
+    <path fill="#fbbf24" d="M5 5h6v7H5V5z" />
+    <path fill="#fef3c7" d="M6 6h4v5H6V6z" />
+    {/* Bottom brass cap & tassel */}
+    <path fill="#f59e0b" d="M5 13h6v2H5v-2z" />
+    <path fill="#dc2626" d="M7 15h2v5H7v-5zm-1 3h1v3H6v-3zm3 0h1v3H9v-3z" />
+  </svg>
+);
+
+export const TrayPixelIcon: React.FC<IconProps> = ({ className = 'w-4 h-4' }) => (
+  <svg viewBox="0 0 16 16" shapeRendering="crispEdges" className={className} aria-hidden="true">
+    <path fill="#94a3b8" d="M1 9h14v2H1V9z" />
+    <path fill="#cbd5e1" d="M2 8h12v1H2V8z" />
+    <path fill="#475569" d="M2 11h12v1H2v-1z" />
+    <path fill="#f59e0b" d="M4 12h2v1H4v-1zm6 0h2v1h-2v-1z" />
+  </svg>
+);
+
+
