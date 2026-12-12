@@ -1,0 +1,68 @@
+# AAA-INDIE QUALITY OVERHAUL: `16`-BIT PIXEL ART, HANDCRAFTED UI & VISCERAL COOKING MINI-GAMES (`LAST ORDER — คืนสุดท้ายยังไม่มาถึง`)
+
+**CRITICAL DIRECTIVE FOR THE AI ENGINEER:**
+Do **NOT** take visual shortcuts. Do **NOT** use plain CSS dark-blue boxes, flat `fillRect` geometry, tiny placeholder icons, or boring single-bar progress sliders. Treat this overhaul as if **`LAST ORDER`** is shipping as a flagship paid indie game on **Steam** and **itch.io** alongside *Eastward*, *Dave the Diver*, and *Coffee Talk*. Every pixel, border, shadow, food sprite, particle burst, and button press must feel handcrafted, tactile, warm, and alive.
+
+Inspect `PROGRESS.md` and the current codebase first (`DinerSceneRenderer.ts`, `CharacterSpriteRenderer.ts`, `CookingSystem.ts`, `DinerHud.tsx`, `TitleScreen.tsx`, `SettingsModal.tsx`, and all prep/cooking/serving modals). Keep all existing gameplay logic, controls, audio synthesis, and build checks (`npm run typecheck`, `npm run lint`, `npm run build`) working cleanly.
+
+---
+
+## 1. ELIMINATE ALL GENERIC WEB-BOX UI — BUILD AUTHENTIC `16`-BIT THAI STREET-DINER INTERFACE
+
+Currently, all popups (`จัดการเตรียมปรุง`, `มินิเกมสะบัดกระทะ`, `ช่องเสิร์ฟอาหาร`, `ตั้งค่าระบบ`) look like generic dark-navy HTML modals with plain borders. Replace every single modal, card, button, and HUD element with bespoke **`16`-bit Pixel-Art Craftsmanship**:
+
+1. **Custom Pixel-Art `9`-Slice / SVG Frame System (`src/ui/PixelFrame.tsx`):**
+   - Create reusable, razor-sharp pixel-art containers (`shape-rendering="crispEdges"`) with multi-tone pixel bevels, corner rivets/ornaments, and rich textures:
+     - **Weathered Teakwood & Brass Frame (`กรอบไม้สักและมุมทองเหลือง`):** For main shop modals, cooking station overlays, and settings panels—featuring warm dark-walnut wood grain (`#2b1810` -> `#3e2418` -> `#523120`), hammered gold-brass corner brackets (`#d97706` -> `#fbbf24`), and crisp pixel drop shadows.
+     - **Weathered Order Ticket / Menu Parchment (`กระดาษจดออเดอร์ร้านตามสั่ง`):** For recipe cards, order tickets, and quality scorecards—styled like authentic cream/ivory Thai diner order slips (`#f5ebd6` -> `#e8d8b8`) with perforated top edges, red/blue ruled ink lines, and stamped quality seals (`S / A / B / C`).
+     - **Enamel & Steel HUD Badges:** Style top HUD pills (`คืนที่ 1`, `เงินสด`, `ชื่อเสียง`, `ความหอมหน้าร้าน`) and touch buttons (`เร่งเวลา`, `ตรวจสอบ`) with crisp `2px` pixel highlights, recessed inner shadows, and warm amber/cyan contrast.
+2. **Tactile `16`-Bit Pixel Buttons:**
+   - Every interactive button must feature a `3px` bottom pixel lip, top highlight edge, crisp press-down translation (`translate-y-[2px]`), and subtle hover glow so pressing buttons feels physical and satisfying.
+
+---
+
+## 2. MUSEUM-GRADE `48x48` PIXEL-ART FOOD & INGREDIENT ILLUSTRATIONS (`src/rendering/PixelFoodRenderer.ts`)
+
+Upgrade all food icons and in-world food sprites from tiny flat shapes into **detailed, mouth-watering `48x48` multi-tone pixel-art food portraits** rendered onto crisp offscreen canvases (`imageSmoothingEnabled = false`) with `5`+ shading tones per ingredient, dark sel-out outlines, specular oil/broth highlights, and animated rising pixel steam:
+
+1. **All `6` Starter Dishes (`วาดใหม่ให้ละเอียดจนเห็นเม็ดข้าว ใบกะเพรา ขอบไข่ดาวกรอบ และฟองชาเย็น`):**
+   - **ข้าวกะเพราหมูสับไข่ดาว (`Pad Kra Pao`):** Ceramic Thai rimmed plate (`จานสังกะสี/กระเบื้องขอบลายคราม`), shaded mound of steamed jasmine rice, rich glossy chili-garlic minced pork with red chili flecks and bright green holy basil leaves, plus a crispy golden-laced fried egg (`ไข่ดาวกรอบ`) with a glossy orange yolk and tiny cucumber slices on the side!
+   - **ข้าวผัด (`Thai Fried Rice`):** Golden-amber wok-fried rice dome studded with egg bits, diced carrots, green spring onion rings, sliced cucumber, tomato wedge, and a fresh lime wedge.
+   - **ข้าวไข่เจียว (`Thai Omelette on Rice`):** Puffy, golden-brown crispy-edged Thai omelette folded over white rice with a zig-zag drizzle of bright red Sriracha chili sauce (`ซอสพริก`).
+   - **มาม่าหม้อไฟ (`Tom Yum Mama Hotpot`):** Iconic aluminum Thai hotpot (`หม้อไฟปล่องกลาง`) brimming with fiery red-orange Tom Yum broth, wavy golden instant noodles, pink-and-white shrimp, minced pork balls, halved soft-boiled egg, lime slice, and green coriander leaves.
+   - **ชาเย็น (`Thai Iced Tea`):** Tall transparent glass packed with faceted translucent ice cubes, rich burnt-orange Thai tea gradient, thick creamy white evaporated milk swirl cascading from the top, and a red-and-white striped straw.
+   - **กาแฟเย็น (`Thai Iced Coffee`):** Tall iced glass with deep roasted-coffee brown tones, shimmering ice cube highlights, sweet condensed milk layer settled at the base, and condensation droplets on the glass.
+2. **In-World Visual Feedback on Counters & Chef (`เห็นอาหารจริงในฉากร้าน`):**
+   - When the chef carries a raw prep tray or a finished dish, render the exact miniature pixel sprite of that dish held in the chef's hands with rising steam curls.
+   - When dishes are placed on the **Serving Pass (`ช่องเสิร์ฟ`)**, draw each plated dish visibly lined up on the stainless counter under warm heat lamps!
+
+---
+
+## 3. VISCERAL, ANIMATED `HTML5 CANVAS` COOKING MINI-GAMES (`src/ui/CookingMiniGameCanvas.tsx`)
+
+Replace the plain text/bar cooking modal with a **dedicated `320x200` (upscaled crisp `2x`/`3x` pixel art) live animated `HTML5 Canvas` cooking stage** where every station has its own physical, juicy, multi-sensory mini-game:
+
+1. **Wok Station Mini-Game (`เตาผัด — ควงกระทะไฟลุก Wok Hei`):**
+   - **Live Animated Canvas Stage:** Shows a close-up top-angled seasoned **carbon-steel wok (`กระทะเหล็ก`)** over a roaring blue-and-orange gas burner. As oil heats up, animated garlic & chili particles sizzle in golden oil bubbles.
+   - **Stage 1 — Wok Toss Rhythm (`จังหวะสะบัดกระทะไฟลุก`):** A glowing flame-arc gauge sweeps smoothly. Pressing **`Space` / `Tap` / `สะบัดกระทะ!`** inside the golden `Wok Hei` zone triggers a **dramatic `16`-bit Wok Toss animation**—the wok tilts upward, ingredients leap into the air engulfed in a roaring **multi-frame pixel fire column**, golden sparks shower outward, the camera shakes `3px`, and a juicy combo banner (`WOK HEI! x2`) pops up!
+   - **Stage 2 — Precision Seasoning Splash (`สาดน้ำปลาและซอสปรุงรส`):** Animated pixel bottles/ladles (`น้ำปลา`, `ซอสหอย`, `พริกน้ำตาล`) hover over the wok; tapping at the sweet spot splashes visible sauce droplets into the sizzling pan with a burst of aromatic steam!
+   - **Stage 3 — Crispy Egg & Plating (`โปะไข่ดาว & ตักใส่จาน`):** Final crisp tap slides the steaming food onto a plate with a triumphant bell ring and quality rank preview.
+2. **Soup Boiler Mini-Game (`เตาต้ม — มาม่าหม้อไฟเดือดปุดๆ`):**
+   - Shows a close-up bubbling hotpot with rising red Tom Yum bubbles, floating noodles, and a live boiling thermometer/ring—letting the player drop noodles/egg in at the right moment and lift the pot off the burner right inside the **Peak Boil Zone** before noodles get soggy!
+3. **Drink Counter Mini-Game (`มุมเครื่องดื่ม — ชงชาเย็น/กาแฟเย็น`):**
+   - Shows a tall pixel glass on a wooden counter: **Tap 1** scoops sparkling ice cubes into the glass; **Tap 2** pours a rich arc of orange Thai tea / dark coffee; **Tap 3 (Hold/Release)** swirls creamy condensed/evaporated milk to hit the golden sweetness line!
+
+---
+
+## 4. ENRICHED `16`-BIT DINER ENVIRONMENT DEPTH (`DinerSceneRenderer.ts`)
+
+Push the main top-down diner canvas one notch higher in polish:
+- Add **richer floor tile variation & wear paths** in front of the stove, **warmer radial lighting pools** under the hanging tungsten lamps, **animated neon sign reflection shimmer** on the wet street asphalt, and **crisp pixel silhouettes** of hanging pork/basil/chilies inside the front glass display cabinet so the diner looks unmistakably alive at `2 AM`.
+
+---
+
+## 5. STRICT PRESERVATION & VERIFICATION
+
+- Maintain **zero Unicode emojis anywhere** (every single icon, star, flame, utensil, coin, and food portrait must be bespoke `16`-bit pixel art).
+- Maintain **100% Thai/English bilingual parity** with **strict spaces both before and after every number and English/Latin word inside Thai strings**.
+- Run `npm run typecheck`, `npm run lint`, and `npm run build` and verify zero errors before updating `PROGRESS.md`.

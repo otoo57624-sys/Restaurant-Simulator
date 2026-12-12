@@ -1,0 +1,63 @@
+# MASTERPIECE ART DIRECTION & VISUAL QUALITY OVERHAUL: `LAST ORDER — คืนสุดท้ายยังไม่มาถึง`
+
+Act as a **World-Class `16`-Bit Pixel-Art Lead Artist & Shader/Lighting Director** (on the level of *Eastward*, *Coffee Talk*, *Dave the Diver*, and *VA-11 Hall-A*). Inspect the existing `DinerSceneRenderer.ts`, `CharacterSpriteRenderer.ts`, `PixelArtPalette.ts`, `TitleScreen.tsx`, and `DinerHud.tsx` first, then **completely rebuild the visual renderer** to achieve authentic, museum-grade `16`-bit indie pixel art while preserving every existing Phase 1 system, control, audio engine, and build check (`npm run typecheck`, `npm run lint`, `npm run build`).
+
+---
+
+## 1. ZERO-FLAT-RECTANGLE MANDATE: TRUE MULTI-TONE PIXEL MATRIX RENDERING
+
+**Why the current visuals look plain:** Drawing large solid-color `ctx.fillRect()` boxes looks like a programmer prototype rather than handcrafted pixel art.
+**Mandatory Artistic Solution:**
+1. **Pixel-Art Sprite Atlas & Offscreen Pixel Buffers (`2px`–`3px` True Pixel Grid):**
+   - Pre-render detailed, multi-tone pixel-art sprites onto offscreen `HTMLCanvasElement` caches (`imageSmoothingEnabled = false`) using **indexed color ramps** (at least `4`–`5` shades per material: deep shadow, mid-shadow, base tone, warm highlight, and crisp specular rim), **sel-out (selective dark outlining)**, **checkerboard dithering**, and **ambient occlusion contact shadows** under every single object.
+   - Zero raw solid rectangles for furniture, characters, vehicles, or food props—every asset must look hand-pixeled.
+
+---
+
+## 2. ICONIC THAI `2 AM` STREET DINER ENVIRONMENTAL STORYTELLING
+
+Transform the diner into an unforgettable, cozy, atmospheric slice of Bangkok midnight street life:
+
+1. **The Front Glass Food Cabinet (`ตู้กระจกอาหารตามสั่งระดับตำนาน`):**
+   - Render a multi-layered glass-and-aluminum display cabinet with subtle diagonal glass shine streaks, interior warm LED/bulb glow, and unmistakable pixel-art ingredients inside: hanging golden-brown **crispy pork (`หมูกรอบ`)** and **poached chicken**, bundles of vibrant green **holy basil (`ใบกะเพรา`)**, bright red **bird's-eye chilies (`พริกขี้หนู`)**, stacked brown eggs in paper cartons, minced pork bowls, and branded-style fish sauce/oyster sauce bottles.
+2. **Hero Cooking Line (`เตาฟู่แก๊ส เตาต้ม และมุมชาเย็น`):**
+   - **Wok Stove (`เตาฟู่`):** Heavy weathered cast-iron burner ring, glowing blue-cyan gas pilot ring with flickering orange tips, seasoned black carbon-steel wok with wooden handle, metal ladle (`กระบวย`) and spatula (`ตะหลิว`), oil jar, and animated rising steam/smoke wisps.
+   - **Soup Boiler:** Gleaming stainless-steel stockpot with simmering broth ripples, ladle hook, and continuous soft vapor particles.
+   - **Drink Station:** Classic Thai street-food silver ice bucket with crushed ice highlights, bright orange **Thai Iced Tea (`ชาเย็น`)** and dark **Oliang (`โอเลี้ยง`)** dispensers, stacked condensed milk cans, and plastic takeaway bags.
+   - **Kitchen Back Wall:** Glossy cream/mint ceramic wall tiles with dark grout lines and subtle cooking patina near the stove, stainless exhaust hood with grease filters and rivets, hanging cleaver & colander on wall hooks, a red-and-gold Thai wall calendar, and a tiny wooden shelf with a waving lucky cat (`นางกวัก`) and glowing red shrine/incense LED.
+3. **Authentic Roadside Dining Zone (`โต๊ะพับเหล็กและเก้าอี้พลาสติกริมฟุตบาท`):**
+   - Render brushed-steel folding tables with visible leg crossbars, crisp shadows, and detailed tabletop props: a **4-compartment Thai condiment caddy (`พวงเครื่องปรุง` — red chili flakes, vinegar chilies, sugar, fish sauce)**, pink/white paper napkin box, and stacked blue/red plastic water cups.
+   - Render classic **red & blue Thai plastic stools (`เก้าอี้พลาสติก`)** with molded center finger-holes, ribbed edges, and leg shadows.
+4. **Cinematic Lighting, Puddles & Midnight Alley Atmosphere (`แสงเงาและบรรยากาศซอยตีสอง`):**
+   - **Volumetric Warm Light Pools:** Hang `3` conical-shade bare tungsten bulbs above the counter and tables that sway gently and cast soft radial golden-amber light pools across the tiled floor and sidewalk (`globalCompositeOperation` warm lighting pass).
+   - **Glowing Neon Signboard:** Render a dual-layer glowing neon sign (`ร้านตามสั่ง • LAST ORDER`) with soft magenta/cyan outer bloom and subtle realistic electrical flicker.
+   - **Wet Asphalt Street & Traffic:** Render cracked dark-indigo asphalt, painted **red-and-white / yellow-and-white Thai street curb (`ฟุตบาทขาวแดง`)**, metal storm drain grates, potted ferns, a weathered concrete utility pole with **tangled black overhead electrical wires** and a glowing streetlamp, plus **rainwater puddles** on the road that mirror the pink/amber neon reflections!
+   - **Animated Passing Vehicles:** Render detailed `16`-bit **Thai motorbikes** (rider with helmet, glowing headlight cone, red taillight trail) and **Bangkok green-yellow & pink taxis** (with illuminated roof `TAXI-METER` sign) cruising smoothly along the street with subtle Doppler engine hum.
+
+---
+
+## 3. EXPRESSIVE `24x32` PIXEL-ART CHEF & LIVING MICRO-ANIMATIONS
+
+1. **Hand-Pixeled Chef Character:**
+   - Render a charming `24x32` pixel-art Thai street chef with dark hair, expressive eyes, dark t-shirt, crisp white apron with straps, a kitchen towel tucked into the waist, and dark trousers/shoes.
+   - Include smooth `4`-frame directional walking cycles (front, back, left, right) with subtle head bob, arm swing, idle breathing, and a soft golden pixel target bracket around whichever station the chef is facing.
+2. **Ambient Life Details:**
+   - Add tiny floating dust motes / fireflies / warm embers near the streetlamp, rising steam curls from the stockpot, subtle breeze sway on hanging signs/wires, and a sleeping stray alley cat (`แมวจรประจำซอย`) curled up on a cardboard box near the sidewalk corner that twitches its tail!
+
+---
+
+## 4. CLEAN, CINEMATIC TITLE SCREEN & REFINED PIXEL HUD
+
+1. **Title Screen (`TitleScreen.tsx`):**
+   - **Completely remove** all developer/phase debug labels (`"โครงสร้างพื้นฐาน Phase 1..."`) and remove the harsh neon-pink rectangle border.
+   - Let the rich, animated, dimly-lit midnight street diner shine through at full clarity with a bespoke `16`-bit wooden-and-neon title plaque (`LAST ORDER — คืนสุดท้ายยังไม่มาถึง`), poetic tagline (`"เปิดเตาต้อนรับคนนอนดึก • ย่านซอย 2 AM"` / `"Firing Up the Wok for Night Owls • Soi 2 AM"`), and tactile beveled pixel buttons.
+2. **Refined Translucent Pixel HUD:**
+   - Give HUD cards and mobile touch buttons (`เร่งเวลา`, `ตรวจสอบ`) crisp `2px` pixel-beveled borders, warm amber/indigo contrast, and clean alignment so they look like an authentic `16`-bit console UI.
+
+---
+
+## 5. STRICT PRESERVATION & VERIFICATION
+
+- Maintain **zero Unicode emojis anywhere** (all icons remain bespoke `16`-bit pixel SVG/Canvas art).
+- Maintain **100% Thai/English bilingual parity** with **strict spaces both before and after every number and English/Latin word inside Thai strings**.
+- Run `npm run typecheck`, `npm run lint`, and `npm run build` and verify zero errors before completing.

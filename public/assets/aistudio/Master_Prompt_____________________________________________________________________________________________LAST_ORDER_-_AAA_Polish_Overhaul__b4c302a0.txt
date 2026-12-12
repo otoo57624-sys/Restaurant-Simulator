@@ -1,0 +1,46 @@
+# AAA VISUAL, ANIMATED UI & MULTI-LAYERED AUDIO OVERHAUL (`LAST ORDER — คืนสุดท้ายยังไม่มาถึง`)
+
+**CRITICAL DIRECTIVE FOR THE AI ENGINEER:**
+Inspect the current video/visual state of the game carefully and elevate the **UI presentation, micro-animations, high-DPI pixel crispness, and procedural Web Audio variety** to true flagship indie quality (`Eastward` / `Dave the Diver` / `VA-11 Hall-A` tier). Keep all existing gameplay systems, Phase `1`–`3` mechanics, bilingual support, and build checks (`npm run typecheck`, `npm run lint`, `npm run build`) completely intact.
+
+---
+
+## 1. HIGH-DEFINITION `16`-BIT PIXEL ART & LIVING UI (`ยกระดับความคมชัดและแอนิเมชันของ UI ทั้งหมด`)
+
+Currently, the Title card, Settings modal, and Serving Pass modal appear as static flat brown boxes (`#2b1810`) with basic rectangular borders and zero entry/idle motion. Transform every UI surface into an **animated, handcrafted, multi-layered `16`-bit interface**:
+
+1. **High-DPI Crisp Pixel Rendering (`ภาพคมชัดระดับ Retina / 4K Pixel Art`):**
+   - Configure the `HTML5 Canvas` and all pixel-art sprites to scale cleanly with `devicePixelRatio` (`DPR`) support while locking `imageSmoothingEnabled = false` so every pixel edge on iPad, mobile, and desktop monitors is razor-sharp with zero blur.
+   - Upgrade `PixelFoodRenderer.ts` and `DinerSceneRenderer.ts` with richer `6`-tone color ramps, subtle specular rim highlights, animated steam curls, and flickering warm light halos.
+2. **Bespoke Animated `16`-Bit UI Frames (`กรอบไม้สัก ป้ายไฟนีออน และกระดาษจดออเดอร์มีชีวิต`):**
+   - **Title Screen (`TitleScreen.tsx`):**
+     - Replace the flat brown box with a **bespoke `16`-bit Thai Street-Diner Signboard & Wooden Awning (`ป้ายร้านไม้สักและไฟนีออนกระพริบสมจริง`)** featuring animated glowing neon tubes (`LAST ORDER`), drifting warm wok embers/steam rising across the screen, subtle breathing float animation (`animate-float`), and tactile `3D` pixel buttons that spark with warm light on hover/press.
+   - **Modals (`SettingsModal.tsx`, Prep Modal, Serving Pass Modal, Order Slips):**
+     - Add smooth **pop-in scale & slide transitions** (`180ms` crisp cubic-bezier) when opening/closing modals, accompanied by a wooden/paper sound cue.
+     - Upgrade modal headers with engraved brass plaques, corner rivets, hanging string/clip details on ivory order tickets, and animated hover states on every selectable dish card and slider.
+   - **Live HUD Micro-Animations (`DinerHud.tsx` & `OrderTicketRail.tsx`):**
+     - Animate cash/reputation counters with floating `+฿` / `+★` popups and subtle coin-glint pulses when earned.
+     - Make active order tickets gently sway or pulse amber/red when a customer's patience runs low, with a mini animated hourglass/flame indicator.
+
+---
+
+## 2. RICH, MULTI-LAYERED PROCEDURAL WEB AUDIO SOUNDSCAPE (`ระบบเสียงสังเคราะห์หลากหลายและสมจริง`)
+
+Currently, the audio relies on sparse single-tone beeps. Overhaul `src/audio/ProceduralAudioEngine.ts` into a **rich, multi-channel `16`-bit Procedural Web Audio Synthesizer** with zero external files:
+
+1. **Dynamic Night-Time Thai Lo-Fi & Ambient Street Bed:**
+   - **Warm Electric Piano / Rhodes Chords + Soft Vinyl Crackle + Walking Bassline:** A gentle, non-repetitive `16`-bit midnight Lo-fi chord progression (`Cmaj9 -> Am9 -> Dm9 -> G13`) that softly evolves between `16:00` prep hours, bustling `18:00–02:00` rush hours, and quiet `02:00–04:00` late-night hours.
+   - **Layered Street Ambience:** Subtle distant Bangkok night breeze, soft neon transformer hum, and occasional muffled passing motorbike Doppler whoosh synchronized with vehicles on the road!
+2. **Varied, Velocity-Randomized Tactile SFX (`เสียงเอฟเฟกต์ไม่ซ้ำจำเจ`):**
+   - Add pitch/filter micro-variation (`±8%`) on every trigger so repeated actions never sound robotic:
+     - **UI Navigation:** Crisp wooden block tap (`เปิดเมนู`), paper rustle (`พลิกใบออเดอร์`), brass toggle click (`กดปุ่ม`), and slide-whoosh (`ปิดหน้าต่าง`).
+     - **Chef Footsteps:** Soft rhythmic sneaker/tile steps while walking across the diner floor.
+     - **Rich Cooking & Service Foley:** Layered oil sizzle (`filtered pink noise`), metallic wok scrape & clank (`FM bell synthesis`), roaring flame burst (`low-pass sweep`), boiling broth bubbles, ice clinking in glass, nostalgic shop door chime, customer murmur/chuckle, camera shutter click, and cascading coins!
+
+---
+
+## 3. STRICT PRESERVATION & VERIFICATION
+
+- Maintain **zero Unicode emojis anywhere** (all icons, coins, flames, stars, notes, and food portraits must be bespoke `16`-bit pixel art).
+- Maintain **100% Thai/English bilingual parity** with **strict spaces both before and after every number and English/Latin word inside Thai strings**.
+- Run `npm run typecheck`, `npm run lint`, and `npm run build` and verify zero errors before updating `PROGRESS.md`.

@@ -1,0 +1,72 @@
+# MASTER PROMPT — PHASE 3: LIVING CUSTOMER AI & FULL TABLE SERVICE LOOP (`LAST ORDER — คืนสุดท้ายยังไม่มาถึง`)
+
+**QUALITY & ARCHITECTURAL MANDATE FOR THE AI ENGINEER:**
+Deliver **studio-grade, production-ready `TypeScript` + `React` + `HTML5 Canvas` code** matching the exact handcrafted `16`-bit pixel-art aesthetic, wooden/brass/order-slip UI craftsmanship, and zero-dependency procedural Web Audio architecture established in Phases `1` and `2`. **Zero shortcuts, zero stub logic, zero `any` type hacks, and zero Unicode emojis anywhere.**
+
+Inspect the existing repository and `PROGRESS.md` first (`DinerSceneRenderer.ts`, `CharacterSpriteRenderer.ts`, `PixelFoodRenderer.ts`, `CookingSystem.ts`, `ProceduralAudioEngine.ts`, `useGameStore.ts`, `i18n.ts`). **Preserve all Phase 1 & Phase 2 systems, visuals, mini-games, dish mastery, controls, and build stability (`npm run typecheck`, `npm run lint`, `npm run build`) untouched.**
+
+**PHASE 3 SCOPE DISCIPLINE (CRITICAL):**
+Implement **ONLY Phase 3 — Living Customer AI & Full Table Service Loop**. Do **NOT** implement pre-opening market shopping, daily shop upgrades, or multi-night story arcs yet (those belong to Phases `4` and `5`). Focus `100%` of your engineering and pixel-art craft on making **one full night shift (`18:00 – 04:00`)** feel alive, responsive, emotional, and thrilling!
+
+---
+
+## 1. EXACT TECHNICAL ARCHITECTURE & DATA MODELS TO BUILD
+
+Create clean, modular files in `src/systems/`, `src/data/`, `src/rendering/`, and `src/ui/`:
+
+1. **`src/data/customerArchetypes.ts` — Diverse `16`-Bit Night-Owl Customer Archetypes:**
+   - Define `5` distinct, recognizable Bangkok midnight customer archetypes with tailored visual palettes, movement speeds, patience tolerances, budget/tipping habits, and order preferences:
+     1. **Late-Shift Office Worker (`พนักงานออฟฟิศกะดึก`):** Wears loosened tie & rolled dress shirt; moderate patience; loves `ข้าวกะเพรา` & `กาแฟเย็น`; tips generously when served hot and fast.
+     2. **Night-Owl University Student (`นักศึกษาติวสอบ`):** Wears casual hoodie/backpack; high patience; prefers budget comfort dishes (`ข้าวไข่เจียว`, `ชาเย็น`); lingers slightly while studying.
+     3. **Midnight Delivery Rider (`ไรเดอร์ส่งอาหาร`):** Wears reflective delivery jacket & helmet held under arm; low patience (`in a hurry!`); orders quick stir-fries (`ข้าวผัด`, `ข้าวกะเพรา`) and rewards fast service with bonus tips.
+     4. **Neighborhood Uncle (`คุณลุงประจำซอย`):** Wears classic sleeveless undershirt/polo & cloth shoulder towel; relaxed patience; enjoys `มาม่าหม้อไฟ` & `ชาเย็น`; radiates warm neighborhood charm.
+     5. **Mysterious Midnight Visitor (`ลูกค้าปริศนายามดึก`):** Wears dark trench coat/cap; unpredictable orders with specific spice/egg preferences; drops big tips when dish quality hits `Rank A` or `S`.
+   - Also integrate **Wok Smoke Street Appeal (`ความหอมดึงดูดหน้าร้าน`)** from Phase 2: higher aromatic smoke spawns passersby who visibly pause on the sidewalk, sniff the air with a pixel aroma bubble, and walk into the diner!
+
+2. **`src/systems/CustomerSystem.ts` — Deterministic State Machine & Table Seating:**
+   - Manage the complete customer lifecycle cleanly inside the fixed-timestep `60` Hz simulation loop:
+     - `WALKING_IN` -> `CHOOSING_SEAT` -> `SEATED_DECIDING` -> `WAITING_ORDER_TAKE` -> `WAITING_FOOD` -> `EATING` -> `PAYING_LEAVING` (or `LEAVING_ANGRY` if patience hits `0`).
+   - Support smooth collision-free pathfinding around counters and tables so customers walk naturally from the street sidewalk to open stools at any of the `3` dining tables (up to `2`–`4` seats per table, supporting solo diners and pairs).
+   - Transition smoothly from **Practice Ticket Board** to **Live Night Shift Orders** when the shop is `OPEN` (`18:00 – 04:00`), while keeping a toggleable Practice Mode during `16:00 – 18:00` prep hours!
+
+3. **`src/systems/OrderSystem.ts` — Live Order Tickets & Custom Preferences:**
+   - When seated, a customer raises a crisp pixel speech/order icon above their head. Walking up to the table and pressing **`E` / `Tap`** takes their order (`รับออเดอร์`), pinning a **Thai Diner Order Slip (`กระดาษจดออเดอร์`)** onto the live HUD Order Rail!
+   - Each order specifies:
+     - Table number & seat indicator
+     - Requested dish (`1` of the `6` starter dishes) + custom modifier (`ไม่เผ็ด / เผ็ดกลาง / เผ็ดนรก`, `เพิ่มไข่ดาว`, or drink pairing)
+     - Live patience timer & target dish freshness/temperature expectations.
+
+---
+
+## 2. EXPRESSIVE `16`-BIT CUSTOMER SPRITES & EMOTIONAL FEEDBACK (`src/rendering/CustomerSpriteRenderer.ts`)
+
+1. **Bespoke `24x32` Multi-Tone Pixel-Art Customer Sprites:**
+   - Render distinct pixel-art sprites for all `5` archetypes with `4`-directional walk cycles, seated eating animations (lifting spoon/fork/chopsticks), idle leg-tapping when impatient, and a **camera-flash animation** when a customer snaps a photo of an `S`-rank dish!
+   - Render the ordered dish visibly on the stainless table in front of the seated customer with rising pixel steam curls while they eat.
+2. **Diegetic Above-Head Pixel Indicators (`Zero` Unicode Emojis):**
+   - Render crisp `16x16` pixel-art status badges above seated customers:
+     - **Menu Hand-Raise Badge:** When ready to order.
+     - **Pixel Patience Gauge & Mood Face:** Shifts smoothly from calm green -> warm amber -> pulsing red sweat-drop/grumpy pixel face if waiting too long.
+     - **Reaction Popups:** Floating pixel heart, gold coin tip burst, camera flash icon, or storm-cloud icon upon tasting the food!
+
+---
+
+## 3. LIVE ORDER RAIL UI, SERVING FLOW & PROCEDURAL AUDIO CUES
+
+1. **Interactive HUD Order Slip Strip (`src/ui/OrderTicketRail.tsx`):**
+   - Display active taken orders along the side/top-left rail styled like **authentic ivory Thai diner order slips** with miniature pixel food icons, spice/egg tags, table numbers, and color-coded patience bars (compact and collapsible on small mobile screens so it never blocks the kitchen).
+2. **Tactile Serving & Payment Loop:**
+   - Carry a finished plate from the stove or Serving Pass (`ช่องเสิร์ฟ`) directly to the customer's table and press **`E` / `Tap`** to serve!
+   - Evaluate the dish using Phase 2's **`4`-Pillar Quality Score (`Taste`, `Freshness`, `Temperature`, `Presentation`)** + **Order Accuracy** (matching spice level & fried egg) + **Wait Time**:
+     - Calculate base dish price (`25–75 THB`) + dynamic **Tip (`ทิป`)** + **Reputation (`ชื่อเสียง`)** gain/loss.
+     - Display a crisp floating pixel cash & reputation popup (`+50 บาท +15 ทิป | +2 ชื่อเสียง`) and brief Thai/English customer reaction line (`"กะเพราหอมกลิ่นกระทะมากครับ!"` / `"The wok aroma on this basil stir-fry is incredible!"`).
+3. **Procedural Web Audio Service SFX (`ProceduralAudioEngine.ts`):**
+   - Synthesize a nostalgic **Shop Door Chime (`เสียงกระดิ่งประตูร้าน`)** when a customer enters, soft **Seated Murmur / Laughs (`เสียงพูดคุยเบาๆ`)** when multiple tables are occupied, **Coin Clink (`เสียงเหรียญลงกระป๋อง`)** upon payment, and **Camera Shutter Click (`เสียงชัตเตอร์ถ่ายรูปอาหาร`)** on `S`-rank dishes!
+
+---
+
+## 4. STRICT PRESERVATION & VERIFICATION
+
+- Maintain **zero Unicode emojis anywhere** (all mood icons, order badges, coins, stars, and dishes must be bespoke `16`-bit pixel art).
+- Maintain **100% Thai/English bilingual parity** with **strict spaces both before and after every number and English/Latin word inside Thai strings**.
+- Run `npm run typecheck`, `npm run lint`, and `npm run build` and verify zero errors before updating `PROGRESS.md`.

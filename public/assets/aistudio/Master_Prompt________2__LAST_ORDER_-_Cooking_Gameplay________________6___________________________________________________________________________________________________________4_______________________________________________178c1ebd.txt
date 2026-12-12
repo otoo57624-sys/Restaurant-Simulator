@@ -1,0 +1,90 @@
+# MASTER PROMPT — PHASE 2: COOKING GAMEPLAY & WOK HEI SMOKE PHYSICS (`LAST ORDER — คืนสุดท้ายยังไม่มาถึง`)
+
+Act as a Principal Game Feel & Tactile Gameplay Designer, `16`-Bit Pixel-Art & Particle FX Artist, Procedural Web Audio Engineer, and Senior TypeScript/React Developer. Deliver **studio-grade, production-ready `TypeScript` + `React` code** with zero shortcuts, zero stub logic, zero `any` type hacks, and zero external asset dependencies (`100%` self-contained procedural pixel canvas rendering and Web Audio synthesis).
+
+Inspect the existing repository first and read `PROGRESS.md` to understand the completed Phase 1 codebase (`DinerSceneRenderer.ts`, `CharacterSpriteRenderer.ts`, `ProceduralAudioEngine.ts`, `useGameStore.ts`, `InputManager.ts`, `i18n.ts`). **Preserve all Phase 1 systems, visuals, lighting, touch controls, Settings modal, and build stability untouched.**
+
+**PHASE 2 SCOPE DISCIPLINE (CRITICAL):**
+Implement **ONLY Phase 2 — Cooking Gameplay**. Do **NOT** implement autonomous customer AI spawning, table seating, or daily market economy yet (those belong to Phases `3` and `4`). In Phase 2, allow the player to freely open a **Practice / Test Ticket Board (`กระดานทดลองออเดอร์`)** at the Serving Pass (`ช่องเสิร์ฟ`) or interact directly with the **Fridge**, **Prep Table**, **Wok Stove**, **Soup Boiler**, **Drink Counter**, and **Serving Pass** to cook, plate, test quality scores, build dish mastery, and inspect results!
+
+---
+
+## 1. DATA-DRIVEN INGREDIENTS & `6` STARTER RECIPES (`src/data/`)
+
+Create clean, strongly typed catalogs in `src/data/ingredients.ts` and `src/data/recipes.ts`:
+
+1. **Starter Ingredients (`วัตถุดิบเริ่มต้น`):**
+   - Proteins & Staples: `Minced Pork (หมูสับ)`, `Crispy Pork (หมูกรอบ)`, `Chicken (เนื้อไก่)`, `Egg (ไข่ไก่)`, `Steamed Jasmine Rice (ข้าวสวย)`, `Instant Noodles (เส้นมาม่า)`.
+   - Aromatics & Veggies: `Holy Basil (ใบกะเพรา)`, `Bird's-Eye Chili & Garlic (พริกกระเทียม)`, `Spring Onion & Kale (ต้นหอมและคะน้า)`.
+   - Seasonings & Drinks: `Fish Sauce & Oyster Sauce (น้ำปลาและซอสหอย)`, `Dark Soy & Sugar (ซีอิ๊วดำและน้ำตาล)`, `Thai Tea Leaf Mix (ใบชาไทย)`, `Roasted Coffee Grounds (ผงกาแฟโบราณ)`, `Sweetened Condensed Milk & Ice (นมข้นหวานและน้ำแข็ง)`.
+   - Each ingredient tracks `freshness` (`0`–`100%`) and pixel sprite metadata.
+2. **The `6` Starter Recipes (`เมนูเริ่มต้น 6 รายการ`):**
+   - **Wok Station (`เตาผัด`):**
+     1. `Pad Kra Pao (ข้าวกะเพรา)` — Main dish; supports custom spice level (`ไม่เผ็ด`, `เผ็ดกลาง`, `เผ็ดนรก`) and optional fried egg (`ไข่ดาว`).
+     2. `Thai Fried Rice (ข้าวผัด)` — Main dish; fast rhythm, high temperature sensitivity.
+     3. `Thai Omelette on Rice (ข้าวไข่เจียว)` — Quick comfort dish; crispy golden puff timing.
+   - **Boiler Station (`เตาต้ม`):**
+     4. `Tom Yum Mama Hotpot (มาม่าหม้อไฟ)` — Special dish; active simmering watch on the burner while multitasking other stations!
+   - **Drink Counter (`มุมเครื่องดื่ม`):**
+     5. `Thai Iced Tea (ชาเย็น)` — Fast `1`–`2` beat refreshment.
+     6. `Thai Iced Coffee (กาแฟเย็น)` — Fast `1`–`2` beat refreshment.
+
+---
+
+## 2. STATION-SPECIFIC TACTILE MINI-GAMES & GAME FEEL (`src/systems/CookingSystem.ts`)
+
+Design snappy, rewarding, `1`–`4` second station interactions that feel juicy on both **PC (`Space` / `E` / Click)** and **Touch (`Tap / Hold`)** without ever feeling tedious:
+
+1. **Ingredient Prep & Fridge Selection (`ตู้เย็น & โต๊ะเตรียม`):**
+   - Walking to the **Fridge / Prep Table** opens a crisp, compact `16`-bit pixel ingredient & recipe wheel/drawer where the player picks a recipe (and custom modifiers like spice level or extra fried egg) to carry a raw prep tray (`ถาดวัตถุดิบเตรียมผัด`) to the matching station.
+2. **Wok Station Mini-Game (`เตาผัด — จังหวะสะบัดกระทะไฟลุก Wok Hei`):**
+   - Placing the prep tray on the **Wok Stove** starts an active **Wok Heat & Toss Gauge** right above/beside the stove:
+     - **Step 1 — Flame & Sizzle (`คุมไฟ`):** Heat bar climbs rapidly; hitting the **Golden Wok Hei Zone** triggers a dramatic **16-bit Flame Burst (`ไฟลุกท่วมกระทะ`)**, crisp micro screen-shake, and floating pixel text (`"หอมกลิ่นกระทะ! WOK HEI!"`).
+     - **Step 2 — Quick Seasoning Tap (`ปรุงรส`):** A crisp `1`-beat seasoning ring/slider locks in flavor balance (`Mild / Balanced / Spicy`).
+     - **Step 3 — Plate Up (`ตักใส่จาน`):** Scoop onto a pixel plate with steam rising (`temperature` begins cooling slowly if left sitting on the counter!).
+3. **Boiler Station Mini-Game (`เตาต้ม — มาม่าหม้อไฟเดือดปุดๆ`):**
+   - Placing `Tom Yum Mama Hotpot` on the **Soup Boiler** starts a live **Simmer Progress Ring** over the pot in the world (`~6` seconds real-time) so the chef can walk away to pour a drink or stir-fry, then rush back to lift the pot in the **Peak Boil Zone** before it boils over or overcooks!
+4. **Drink Counter Mini-Game (`มุมเครื่องดื่ม — ชงชาเย็น/กาแฟเย็น`):**
+   - A snappy `2`-tap rhythm (`1: Pour rich tea/coffee stream`, `2: Top with ice & milk swirl`) completed in `~1.5` seconds.
+5. **Plating, Holding & Serving Pass (`จัดจานและช่องเสิร์ฟ`):**
+   - Players can hold `1` cooked dish (or carry `2` once upgraded later), place finished dishes onto the **Serving Pass (`ช่องเสิร์ฟ`)** where heat lamps slow cooling, and submit dishes to **Practice Customer Tickets** to see full quality breakdowns!
+
+---
+
+## 3. WOK SMOKE PHYSICS, `4`-PILLAR QUALITY & DISH MASTERY
+
+1. **Wok Hei Smoke & Aroma Physics (`ฟิสิกส์ควันกระทะดึงดูดลูกค้า`):**
+   - Render volumetric pixel smoke puffs rising from the Wok Stove and drifting out onto the midnight street:
+     - **Golden Aromatic Smoke (`ควันหอมกระทะ`):** Triggered by hitting `Wok Hei` timing—drifts toward the street with subtle golden sparkle particles and boosts the shop's live **`Street Aroma Appeal` (`ความหอมดึงดูดหน้าร้าน`)** meter.
+     - **Dark Burnt Smoke (`ควันไหม้`):** Triggered if overheated/burned—drifts out in dark grey clouds and lowers street appeal temporarily.
+2. **`4`-Pillar Food Quality Calculation:**
+   - Every finished dish computes an auditable score (`0`–`100`) across:
+     1. **Taste (`รสชาติ`)** — driven by Wok Hei / Boil / Pour timing + seasoning accuracy + Dish Mastery bonus.
+     2. **Freshness (`ความสด`)** — driven by ingredient freshness.
+     3. **Temperature (`อุณหภูมิ`)** — starts at `100%` off the stove and cools gradually until plated/served.
+     4. **Presentation (`การจัดจาน`)** — driven by clean timing (no scorching/spillover) and garnish/fried egg completion.
+   - Displays a crisp `16`-bit **Dish Evaluation Card** (`S / A / B / C` rank + `4` pillar bars + chef feedback) when completing a dish at the Serving Pass.
+3. **Dish Mastery Progression (`ความชำนาญเมนู`):**
+   - Cooking each of the `6` starter dishes earns **Dish Mastery XP** (`Level 1` -> `Level 5`), visibly widening the `Wok Hei` sweet spot slightly, boosting base taste ceiling, and unlocking a signature **Chef's Secret Variant (`สูตรลับประจำร้าน`)** at Level `3+` without making other menu items obsolete.
+
+---
+
+## 4. PROCEDURAL COOKING AUDIO & PIXEL FOOD ART (`ZERO` EMOJIS)
+
+1. **Procedural Web Audio Cooking SFX (`ProceduralAudioEngine.ts`):**
+   - Synthesize tactile, satisfying cooking sound effects via Web Audio API:
+     - **Oil & Garlic Sizzle (`เสียงผัดฉ่าๆ`)** modulated by wok heat level.
+     - **Metallic Wok Clank (`เสียงตะหลิวเคาะกระทะเคร้งๆ`)** and **Flame Whoosh (`เสียงไฟลุกพรึ่บ`)** on Wok Hei hits.
+     - **Bubbling Broth (`เสียงน้ำเดือดปุดๆ`)** at the Soup Boiler.
+     - **Ice Clink & Liquid Pour (`เสียงน้ำแข็งกระทบแก้ว`)** at the Drink Counter.
+     - **Service Bell Ding (`กริ๊ง!`)** when plating a finished dish.
+2. **Bespoke `16`-Bit Pixel Food & Dish Sprites (`Zero` Unicode Emojis):**
+   - Render recognizable, appetizing `16`-bit pixel-art icons and top-down plated sprites for all `6` dishes (including crispy-edged fried egg over basil pork, golden omelette, bubbling red Tom Yum pot, and layered orange Thai iced tea) with rising pixel steam curls.
+
+---
+
+## 5. STRICT PRESERVATION & VERIFICATION
+
+- Maintain **zero Unicode emojis anywhere** (all food icons, quality stars, flames, gauges, and buttons must be bespoke `16`-bit pixel SVG/Canvas art).
+- Maintain **100% Thai/English bilingual parity** with **strict spaces both before and after every number and English/Latin word inside Thai strings**.
+- Run `npm run typecheck`, `npm run lint`, and `npm run build` and verify zero errors before updating `PROGRESS.md`.

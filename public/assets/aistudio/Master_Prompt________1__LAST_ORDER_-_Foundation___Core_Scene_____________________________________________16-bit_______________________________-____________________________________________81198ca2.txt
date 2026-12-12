@@ -1,0 +1,52 @@
+# MASTER PROMPT — PHASE 1: FOUNDATION & CORE SCENE (`LAST ORDER — คืนสุดท้ายยังไม่มาถึง`)
+
+Act as a Principal Indie Game Architect, `16`-Bit Pixel-Art Canvas Renderer Specialist, Procedural Web Audio Engineer, and Senior TypeScript/React Developer. Deliver **studio-grade, production-ready `TypeScript` + `React` code** with zero shortcuts, zero stub logic, zero `any` type hacks, and zero external asset dependencies (`100%` self-contained procedural pixel canvas rendering and Web Audio synthesis).
+
+**PHASE 1 SCOPE DISCIPLINE (CRITICAL):**
+Implement **ONLY Phase 1 — Foundation & Core Scene**. Do **NOT** implement full cooking mini-games, customer ordering AI, market shopping, or story arcs yet (those belong to Phases `2`–`7`). Focus `100%` of your craft on making the foundation, visual atmosphere, responsive controls, audio soundscape, and architecture rock-solid so Phases `2`–`7` plug in cleanly without refactoring.
+
+---
+
+## 1. PROJECT ARCHITECTURE & REPOSITORY STRUCTURE
+
+Create a clean, modular, data-driven codebase using **strictly English-only file and folder names**:
+
+* `src/core/`
+  * `GameLoop.ts` — Fixed-timestep simulation loop (`60` Hz logic tick decoupled from `requestAnimationFrame` rendering) with pause and speed support.
+  * `GameTime.ts` — Day counter (`Night 1`, `Night 2`, ...) and smooth in-game clock (`16:00` Pre-Opening Prep -> `18:00` Night Shift -> `04:00` Closing Time) with dynamic ambient lighting interpolation.
+  * `InputManager.ts` — Unified `PC` (`WASD` / `Arrow Keys`, `E` / `Enter` interact, `Space` quick action, `Esc` settings) and `Touch/iPad/Mobile` (smooth virtual joystick + tactile context action button) input abstraction.
+  * `SceneManager.ts` — Clean state transitions between `TITLE` and `DINER_SCENE`.
+* `src/rendering/`
+  * `PixelArtPalette.ts` — Cohesive warm Thai midnight street palette (amber tungsten bulbs, magenta/cyan neon sign glow, deep indigo night sky, wet asphalt reflections).
+  * `DinerSceneRenderer.ts` — Crisp `HTML5 Canvas` top-down `16`-bit pixel-art renderer (`ctx.imageSmoothingEnabled = false`, `image-rendering: pixelated`) rendering the street-side shophouse/stall, tiled floor, cooking counter (`Wok Station`, `Boiler Station`, `Drink Counter`, `Ingredient Fridge`, `Prep Table`, `Serving Pass`), `3` initial wooden tables with stools, glowing flickering Thai neon sign (`ร้านตามสั่ง / LAST ORDER`), passing night motorbikes/cars on the street, and atmospheric streetlamp glow.
+  * `CharacterSpriteRenderer.ts` — Expressive `16`-bit pixel chef sprite with `4`-directional walk cycles, idle breathing animation, apron & towel details, and interactive target highlight ring when standing near a station.
+* `src/audio/`
+  * `ProceduralAudioEngine.ts` — Zero-dependency `Web Audio API` synthesizer generating subtle night-street ambience (distant traffic hum, soft neon buzz, gentle chill `16`-bit Thai midnight Lo-fi chords, and crisp UI/footstep ticks) with independent **Master**, **Music**, and **SFX** volume controls and mute toggles.
+* `src/state/`
+  * `useGameStore.ts` — Clean `Zustand` store managing UI state, player settings (`language`, `viewportScale`, `audioVolumes`, `controlMode`), and live HUD telemetry without causing React re-render lag during Canvas frames.
+* `src/data/`
+  * `i18n.ts` — Complete Thai (`th`) and English (`en`) localization dictionary.
+* `src/ui/`
+  * `TitleScreen.tsx` — Atmospheric `16`-bit animated midnight diner title screen (`LAST ORDER — คืนสุดท้ายยังไม่มาถึง`), Start / Continue buttons, and persistent Settings button.
+  * `DinerHud.tsx` — Minimal, unobtrusive HUD: Top-Left (`Night #`, `Clock`, `Shift Phase Badge`), Top-Right (`Cash: 500 THB`, `Reputation: 0`, `Settings Gear Button`), Bottom-Center (`Interactive Station Prompt` when facing any station + Touch Controls on touch/mobile viewports).
+  * `SettingsModal.tsx` — Dead-center zero-scroll modal accessible on **every screen**, offering Language toggle (`ไทย / English`), Viewport Scale (`Auto` + `50%`–`150%` manual slider), Audio sliders (`Master`, `Music`, `SFX`), and Control hints.
+* `.github/workflows/build-itch.yml` — Clean GitHub Actions workflow using `npm install` (without `cache: 'npm'` lockfile requirement) that builds `dist/` and packages the itch.io `.zip` artifact cleanly.
+* `PROGRESS.md` — Initialized architecture & Phase 1 completion log for seamless Phase 2 handoff.
+
+---
+
+## 2. INTERACTIVE STATIONS IN THE PHASE 1 SCENE
+
+Make the top-down diner genuinely playable and explorable right away:
+* Player can walk smoothly around the kitchen and dining area with collision detection against walls, counters, and tables.
+* Walking up to any station (`Wok Stove`, `Soup Boiler`, `Drink Counter`, `Fridge`, `Prep Counter`, `Dining Tables`, `Front Door / Open-Close Sign`) highlights the station in crisp pixel art and displays a bilingual context prompt (`Press E / Tap to Inspect`).
+* Interacting with the **Open/Close Sign** or advancing the clock smoothly transitions lighting from warm late-afternoon (`16:00`) -> vibrant neon night (`18:00`–`04:00`) -> quiet dawn (`04:00`), letting the player test the full visual day/night cycle immediately.
+
+---
+
+## 3. STRICT VISUAL, LOCALIZATION & ENGINEERING STANDARDS
+
+* **Zero Unicode Emojis Anywhere:** Never use Unicode emojis (`🍜`, `🍳`, `⚙️`, etc.) in UI, HUD, station labels, or code. Render all icons (settings gear, clock, coin, star, sound waves, action prompts) using crisp bespoke `16`-bit pixel SVG/Canvas art (`shape-rendering="crispEdges"`).
+* **Strict Thai Bilateral Spacing Rule:** In every Thai string across `i18n.ts` and all UI components, enforce **strict spaces both before and after every number and every English/Latin word** (e.g., `"คืนที่ 1 — เวลา 18:00 น."`, `"เงินสด 500 บาท"`, `"เปิดโหมด Auto อัตโนมัติ"`).
+* **Responsive Desktop, iPad & Mobile Support:** Ensure flawless layout and touch controls across widescreen desktop (`16:9`), tablet (`4:3` iPad), and mobile portrait/landscape viewports with zero horizontal overflow.
+* **Verification Before Completion:** Run `npm run typecheck` and `npm run build` and verify zero TypeScript or Vite bundling errors before concluding.
